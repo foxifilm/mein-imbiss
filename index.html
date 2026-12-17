@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ee5253">
+    <title>Mein Imbiss</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1a1a1a;
+        }
+
+        /* --- 5-SEKUNDEN INTRO --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #ff9f43 0%, #ee5253 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            animation: introFade 5s ease-in-out forwards;
+        }
+
+        /* 1s einblenden (0-20%), 3s bleiben (20-80%), 1s ausblenden (80-100%) */
+        @keyframes introFade {
+            0%   { opacity: 0; transform: scale(0.95); }
+            20%  { opacity: 1; transform: scale(1); }
+            80%  { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(1.05); }
+        }
+
+        .logo-container {
+            width: 180px;
+            height: 180px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+        }
+
+        .app-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-align: center;
+            padding: 0 15px;
+        }
+
+        /* --- HAUPTBILDSCHIRM --- */
+        #game-screen {
+            width: 100%;
+            height: 100%;
+            background-color: #feca57;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #222f3e;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #start-btn {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            background-color: #ee5253;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b33939;
+            transition: transform 0.1s;
+        }
+
+        #start-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b33939;
+        }
+
+        .local-badge {
+            position: fixed;
+            bottom: 12px;
+            font-size: 0.8rem;
+            color: rgba(34, 47, 62, 0.7);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Intro -->
+    <div id="intro-screen">
+        <div class="logo-container">
+            <svg viewBox="0 0 200 200" xmlns="http://w3.org">
+                <circle cx="100" cy="100" r="95" fill="#fff3e0" stroke="#222f3e" stroke-width="6"/>
+                <rect x="35" y="85" width="130" height="80" rx="6" fill="#ff6b6b" stroke="#222f3e" stroke-width="5"/>
+                <rect x="50" y="95" width="100" height="40" rx="4" fill="#222f3e"/>
+                <rect x="42" y="135" width="116" height="10" rx="3" fill="#feca57" stroke="#222f3e" stroke-width="4"/>
+                <path d="M 25 85 L 40 50 L 160 50 L 175 85 Z" fill="#ffffff" stroke="#222f3e" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M 55 50 L 48 85 L 72 85 L 75 50 Z" fill="#ee5253"/>
+                <path d="M 90 50 L 88 85 L 112 85 L 110 50 Z" fill="#ee5253"/>
+                <path d="M 125 50 L 128 85 L 152 85 L 145 50 Z" fill="#ee5253"/>
+                <rect x="65" y="30" width="70" height="20" rx="4" fill="#feca57" stroke="#222f3e" stroke-width="4"/>
+                <text x="100" y="44" font-family="Arial, sans-serif" font-weight="bold" font-size="11" fill="#222f3e" text-anchor="middle">IMBISS</text>
+            </svg>
+        </div>
+        <h1 class="app-title">Mein Imbiss</h1>
+    </div>
+
+    <!-- Hauptmenü -->
+    <div id="game-screen">
+        <h2 style="margin-bottom: 30px; font-size: 2.2rem;">Willkommen in deinem Imbiss!</h2>
+        <button id="start-btn" onclick="startGame()">Spiel starten</button>
+        <div class="local-badge">Local-First & Offline-bereit</div>
+    </div>
+
+    <script>
+        // Lokaler Speicherstand (bleibt auf dem Gerät, keine Serverkosten)
+        let saveData = JSON.parse(localStorage.getItem('meinImbissSave')) || {
+            geld: 0,
+            tag: 1
+        };
+
+        function speichereLokal() {
+            localStorage.setItem('meinImbissSave', JSON.stringify(saveData));
+        }
+
+        // Nach exakt 5 Sekunden vom Intro ins Spiel wechseln
+        setTimeout(() => {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'flex';
+        }, 5000);
+
+        function startGame() {
+            speichereLokal();
+            alert("Lokaler Spielstand geladen! Tag: " + saveData.tag + " | Kasse: " + saveData.geld + " €");
+        }
+
+        // Offline-Modus (Service Worker) registrieren
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
+
+</body>
+</html>
