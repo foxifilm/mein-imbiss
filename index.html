@@ -27,67 +27,29 @@
             background-color: #1a1a1a;
         }
 
-        /* --- QUERFORMAT-WARNUNG --- */
-        #rotate-warning {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, #2f3640 0%, #192a56 100%);
-            color: #ffffff;
-            z-index: 9999;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 25px;
-        }
-
-        .phone-icon {
-            width: 56px;
-            height: 98px;
-            border: 4px solid #feca57;
-            border-radius: 12px;
+        /* --- AUTOMATISCHE 90-GRAD-DREHUNG BEI HOCHKANT-DISPLAYS --- */
+        #app-wrapper {
+            width: 100vw;
+            height: 100vh;
             position: relative;
-            margin-bottom: 20px;
-            animation: rotatePhone 2s ease-in-out infinite;
+            overflow: hidden;
         }
 
-        .phone-icon::after {
-            content: '';
-            width: 9px;
-            height: 9px;
-            background-color: #feca57;
-            border-radius: 50%;
-            position: absolute;
-            bottom: 7px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        @keyframes rotatePhone {
-            0%, 20% { transform: rotate(0deg); }
-            50%, 80% { transform: rotate(-90deg); }
-            100% { transform: rotate(0deg); }
-        }
-
-        .skip-rotate-btn {
-            margin-top: 20px;
-            padding: 12px 24px;
-            font-size: 0.95rem;
-            font-weight: bold;
-            color: #222f3e;
-            background-color: #feca57;
-            border: none;
-            border-radius: 30px;
-            cursor: pointer;
+        @media screen and (orientation: portrait) {
+            #app-wrapper {
+                width: 100vh;
+                height: 100vw;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(90deg);
+                transform-origin: center center;
+            }
         }
 
         /* --- 1. 5-SEKUNDEN INTRO --- */
         #intro-screen {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
@@ -158,14 +120,14 @@
             box-shadow: 0 2px 0 #b33939;
         }
 
-        /* --- 3. AUSSENANSICHT BREITE STRASSENZEILE --- */
+        /* --- 3. AUSSENANSICHT: BREITE STRASSENZEILE --- */
         #street-screen {
             width: 100%;
             height: 100%;
             display: none;
             flex-direction: column;
             justify-content: space-between;
-            background: linear-gradient(180deg, #48dbfb 0%, #c8d6e5 76%, #576574 76%);
+            background: linear-gradient(180deg, #48dbfb 0%, #c8d6e5 78%, #576574 78%);
             position: relative;
             overflow: hidden;
         }
@@ -175,7 +137,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 7px 18px;
+            padding: 6px 18px;
             background: rgba(34, 47, 62, 0.9);
             color: white;
             font-weight: bold;
@@ -198,8 +160,8 @@
         /* --- WOHNHOCHHÄUSER GANZ LINKS & GANZ RECHTS --- */
         .apartment-building {
             flex: 0.85;
-            min-width: 90px;
-            max-width: 170px;
+            min-width: 85px;
+            max-width: 180px;
             height: 98%;
             background-color: #8395a7;
             border: 4px solid #222f3e;
@@ -220,7 +182,7 @@
         .apt-windows-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 7px;
             width: 86%;
             height: 68%;
         }
@@ -260,8 +222,8 @@
         /* --- BREITE NACHBARLÄDEN (KONSUM & FRISEUR) --- */
         .neighbor-shop {
             flex: 1.45;
-            min-width: 150px;
-            max-width: 280px;
+            min-width: 145px;
+            max-width: 290px;
             height: 76%;
             border: 4px solid #222f3e;
             border-bottom: none;
@@ -285,7 +247,7 @@
             padding: 4px 6px;
             text-align: center;
             font-weight: 900;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border: 3px solid #222f3e;
             border-radius: 5px;
             margin-bottom: 8px;
@@ -328,7 +290,7 @@
             height: 12px;
             background-color: #feca57;
             position: absolute;
-            right: 5px;
+            right: 4px;
             top: 56%;
             border-radius: 2px;
         }
@@ -347,7 +309,7 @@
             align-items: flex-end;
         }
 
-        /* Schaufenster-Inhalt Konsum (Warenregale) */
+        /* Schaufenster-Inhalt Konsum */
         .konsum .shop-showcase::before {
             content: '';
             width: 92%;
@@ -365,7 +327,7 @@
             );
         }
 
-        /* Schaufenster-Inhalt Friseur (Spiegel & Stühle) */
+        /* Schaufenster-Inhalt Friseur */
         .friseur .shop-showcase::before {
             content: '';
             width: 85%;
@@ -373,16 +335,16 @@
             background: repeating-linear-gradient(
                 90deg,
                 #7ed6df,
-                #7ed6df 26px,
-                transparent 26px,
-                transparent 36px
+                #7ed6df 24px,
+                transparent 24px,
+                transparent 34px
             );
             border-top: 3px solid #feca57;
             margin-bottom: 6px;
         }
 
         .barber-pole {
-            width: 11px;
+            width: 10px;
             height: 72%;
             margin-bottom: 10%;
             border: 2px solid #222f3e;
@@ -401,8 +363,8 @@
         /* --- DEIN BREITER LADEN IN DER MITTE: MEIN IMBISS (PIZZA & DÖNER) --- */
         .my-imbiss {
             flex: 2.1;
-            min-width: 220px;
-            max-width: 420px;
+            min-width: 210px;
+            max-width: 440px;
             height: 86%;
             background-color: #ff6b6b;
             border: 5px solid #222f3e;
@@ -422,7 +384,7 @@
             border: 4px solid #222f3e;
             padding: 4px 20px;
             font-weight: 900;
-            font-size: 1.05rem;
+            font-size: 1rem;
             border-radius: 8px;
             margin-top: -16px;
             box-shadow: 0 4px 0 #222f3e;
@@ -435,14 +397,14 @@
 
         .imbiss-sub {
             display: block;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: #ee5253;
             letter-spacing: 1.5px;
         }
 
         .awning {
             width: 105%;
-            height: 22px;
+            height: 20px;
             margin-top: 6px;
             border: 4px solid #222f3e;
             border-radius: 4px;
@@ -517,7 +479,7 @@
             background-color: #0d0d0d;
             border: 3px solid #576574;
             border-radius: 8px;
-            padding: 8px 16px;
+            padding: 8px 14px;
             cursor: pointer;
             text-align: center;
             transition: all 0.3s ease;
@@ -527,8 +489,8 @@
         .led-text {
             font-family: 'Courier New', Courier, monospace;
             font-weight: 900;
-            font-size: 1.2rem;
-            letter-spacing: 2.5px;
+            font-size: 1.15rem;
+            letter-spacing: 2px;
             text-transform: uppercase;
             transition: all 0.3s ease;
         }
@@ -567,13 +529,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 6px 16px;
+            padding: 5px 16px;
             z-index: 15;
         }
 
         .action-box {
             background: rgba(255, 255, 255, 0.95);
-            padding: 6px 16px;
+            padding: 5px 16px;
             border-radius: 50px;
             border: 3px solid #222f3e;
             display: flex;
@@ -586,8 +548,8 @@
         }
 
         .toggle-shop-btn {
-            padding: 9px 20px;
-            font-size: 0.9rem;
+            padding: 8px 18px;
+            font-size: 0.85rem;
             font-weight: bold;
             color: #fff;
             background-color: #ee5253;
@@ -606,153 +568,115 @@
 </head>
 <body>
 
-    <!-- QUERFORMAT-WARNUNG (MIT MANUELLEM WEITER-BUTTON FÜR HANDYS MIT DREHSPERRE) -->
-    <div id="rotate-warning">
-        <div class="phone-icon"></div>
-        <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Bitte Handy ins Querformat drehen!</h2>
-        <p style="font-size: 0.95rem; color: #dcdde1; max-width: 300px;">
-            Drehe dein Handy quer, damit die ganze Häuserzeile nebeneinander passt. (Falls nichts passiert, schalte oben im Handy-Menü „Bildschirm drehen“ ein.)
-        </p>
-        <button class="skip-rotate-btn" onclick="forceIgnoreRotate()">Ich habe gedreht / Trotzdem weiter</button>
-    </div>
-
-    <!-- 1. INTRO (5 Sekunden) -->
-    <div id="intro-screen">
-        <div class="logo-container" id="intro-logo"></div>
-        <h1 class="app-title">Mein Imbiss</h1>
-    </div>
-
-    <!-- 2. HAUPTMENÜ -->
-    <div id="menu-screen">
-        <h2 style="margin-bottom: 20px; font-size: 2rem;">Willkommen in deinem Imbiss!</h2>
-        <button class="btn-primary" onclick="startGame()">Spiel starten</button>
-    </div>
-
-    <!-- 3. AUSSENANSICHT: BREITE STRASSENZEILE -->
-    <div id="street-screen">
-        <div class="top-hud">
-            <span>Tag <span id="hud-day">1</span></span>
-            <span>Mein Imbiss • Pizza &amp; Döner</span>
-            <span>Kasse: <span id="hud-money">0,00</span> €</span>
+    <div id="app-wrapper">
+        <!-- 1. INTRO (5 Sekunden) -->
+        <div id="intro-screen">
+            <div class="logo-container" id="intro-logo"></div>
+            <h1 class="app-title">Mein Imbiss</h1>
         </div>
 
-        <div class="buildings-row">
-            <!-- 1. WOHNHOCHHAUS LINKS -->
-            <div class="apartment-building">
-                <div class="apt-windows-grid">
-                    <div class="apt-win lit"></div>
-                    <div class="apt-win"></div>
-                    <div class="apt-win"></div>
-                    <div class="apt-win lit"></div>
-                    <div class="apt-win lit"></div>
-                    <div class="apt-win"></div>
-                </div>
-                <div class="apt-entrance"></div>
+        <!-- 2. HAUPTMENÜ -->
+        <div id="menu-screen">
+            <h2 style="margin-bottom: 20px; font-size: 2rem;">Willkommen in deinem Imbiss!</h2>
+            <button class="btn-primary" onclick="startGame()">Spiel starten</button>
+        </div>
+
+        <!-- 3. AUSSENANSICHT: BREITE STRASSENZEILE -->
+        <div id="street-screen">
+            <div class="top-hud">
+                <span>Tag <span id="hud-day">1</span></span>
+                <span>Mein Imbiss • Pizza &amp; Döner</span>
+                <span>Kasse: <span id="hud-money">0,00</span> €</span>
             </div>
 
-            <!-- 2. KONSUM (LINKS NEBEN DIR) -->
-            <div class="neighbor-shop konsum">
-                <div class="neighbor-sign">KONSUM</div>
-                <div class="shop-front">
-                    <div class="shop-door">
-                        <div class="door-glass"></div>
-                        <div class="door-handle"></div>
+            <div class="buildings-row">
+                <!-- 1. WOHNHOCHHAUS LINKS -->
+                <div class="apartment-building">
+                    <div class="apt-windows-grid">
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
                     </div>
-                    <div class="shop-showcase"></div>
+                    <div class="apt-entrance"></div>
                 </div>
-            </div>
 
-            <!-- 3. DEIN LADEN IN DER MITTE (BREIT, MIT TÜR & SCHAUFENSTER) -->
-            <div class="my-imbiss">
-                <div class="imbiss-roof-sign">
-                    Mein Imbiss
-                    <span class="imbiss-sub">PIZZA &amp; DÖNER</span>
-                </div>
-                <div class="awning"></div>
-                <div class="imbiss-front">
-                    <!-- Eingangstür -->
-                    <div class="imbiss-door">
-                        <div class="door-glass"></div>
-                        <div class="door-handle"></div>
+                <!-- 2. KONSUM (LINKS NEBEN DIR) -->
+                <div class="neighbor-shop konsum">
+                    <div class="neighbor-sign">KONSUM</div>
+                    <div class="shop-front">
+                        <div class="shop-door">
+                            <div class="door-glass"></div>
+                            <div class="door-handle"></div>
+                        </div>
+                        <div class="shop-showcase"></div>
                     </div>
-                    <!-- Großes Schaufenster mit LED-Schild -->
-                    <div class="imbiss-window">
-                        <div id="led-sign" class="led-board led-closed" onclick="toggleShopStatus()">
-                            <div id="led-sign-text" class="led-text">GESCHLOSSEN</div>
+                </div>
+
+                <!-- 3. DEIN LADEN IN DER MITTE (BREIT, MIT TÜR & SCHAUFENSTER) -->
+                <div class="my-imbiss">
+                    <div class="imbiss-roof-sign">
+                        Mein Imbiss
+                        <span class="imbiss-sub">PIZZA &amp; DÖNER</span>
+                    </div>
+                    <div class="awning"></div>
+                    <div class="imbiss-front">
+                        <div class="imbiss-door">
+                            <div class="door-glass"></div>
+                            <div class="door-handle"></div>
+                        </div>
+                        <div class="imbiss-window">
+                            <div id="led-sign" class="led-board led-closed" onclick="toggleShopStatus()">
+                                <div id="led-sign-text" class="led-text">GESCHLOSSEN</div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- 4. FRISEUR (RECHTS NEBEN DIR) -->
-            <div class="neighbor-shop friseur">
-                <div class="neighbor-sign">FRISEUR</div>
-                <div class="shop-front">
-                    <div class="shop-showcase"></div>
-                    <div class="barber-pole"></div>
-                    <div class="shop-door">
-                        <div class="door-glass"></div>
-                        <div class="door-handle"></div>
+                <!-- 4. FRISEUR (RECHTS NEBEN DIR) -->
+                <div class="neighbor-shop friseur">
+                    <div class="neighbor-sign">FRISEUR</div>
+                    <div class="shop-front">
+                        <div class="shop-showcase"></div>
+                        <div class="barber-pole"></div>
+                        <div class="shop-door">
+                            <div class="door-glass"></div>
+                            <div class="door-handle"></div>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- 5. WOHNHOCHHAUS RECHTS -->
-            <div class="apartment-building right-tower">
-                <div class="apt-windows-grid">
-                    <div class="apt-win"></div>
-                    <div class="apt-win lit"></div>
-                    <div class="apt-win lit"></div>
-                    <div class="apt-win"></div>
-                    <div class="apt-win"></div>
-                    <div class="apt-win lit"></div>
+                <!-- 5. WOHNHOCHHAUS RECHTS -->
+                <div class="apartment-building right-tower">
+                    <div class="apt-windows-grid">
+                        <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
+                    </div>
+                    <div class="apt-entrance"></div>
                 </div>
-                <div class="apt-entrance"></div>
             </div>
-        </div>
 
-        <!-- Bürgersteig -->
-        <div class="sidewalk">
-            <div class="action-box">
-                <p id="status-hint" style="font-weight: bold; color: #222f3e; font-size: 0.9rem; text-align: left;">
-                    Dein Laden ist geschlossen. Tippe auf das Schild!
-                </p>
-                <button id="toggle-btn" class="toggle-shop-btn" onclick="toggleShopStatus()">
-                    Auf „OFFEN“ schalten
-                </button>
+            <!-- Bürgersteig -->
+            <div class="sidewalk">
+                <div class="action-box">
+                    <p id="status-hint" style="font-weight: bold; color: #222f3e; font-size: 0.85rem; text-align: left;">
+                        Dein Laden ist geschlossen. Tippe auf das Schild!
+                    </p>
+                    <button id="toggle-btn" class="toggle-shop-btn" onclick="toggleShopStatus()">
+                        Auf „OFFEN“ schalten
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
-        // --- ZUVERLÄSSIGE QUERFORMAT-PRÜFUNG FÜR HANDYS ---
-        let ignoreRotate = false;
-
-        function checkOrientation() {
-            const warning = document.getElementById('rotate-warning');
-            if (ignoreRotate) {
-                warning.style.display = 'none';
-                return;
-            }
-            if (window.innerHeight > window.innerWidth) {
-                warning.style.display = 'flex';
-            } else {
-                warning.style.display = 'none';
-            }
-        }
-
-        function forceIgnoreRotate() {
-            ignoreRotate = true;
-            document.getElementById('rotate-warning').style.display = 'none';
-        }
-
-        window.addEventListener('resize', checkOrientation);
-        window.addEventListener('orientationchange', () => {
-            setTimeout(checkOrientation, 150);
-        });
-        checkOrientation();
-
-        // --- INTRO LOGO ---
         function createIntroLogo() {
             const c = document.createElement('canvas');
             c.width = 512;
@@ -810,7 +734,6 @@
         }
         createIntroLogo();
 
-        // --- LOKALER SPIELSTAND ---
         let saveData = JSON.parse(localStorage.getItem('meinImbissSave')) || {
             geld: 0,
             tag: 1,
@@ -833,9 +756,6 @@
         function goToStreet() {
             document.getElementById('menu-screen').style.display = 'none';
             document.getElementById('street-screen').style.display = 'flex';
-            if (screen.orientation && screen.orientation.lock) {
-                screen.orientation.lock('landscape').catch(() => {});
-            }
             updateStreetUI();
         }
 
