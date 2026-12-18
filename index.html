@@ -120,7 +120,7 @@
             box-shadow: 0 2px 0 #b33939;
         }
 
-        /* --- 3. AUSSENANSICHT: BREITE STRASSENZEILE --- */
+        /* --- 3. AUSSENANSICHT: BREITER IMBISS + 2 HOCHHÄUSER --- */
         #street-screen {
             width: 100%;
             height: 100%;
@@ -132,7 +132,6 @@
             overflow: hidden;
         }
 
-        /* Obere Statusleiste */
         .top-hud {
             display: flex;
             justify-content: space-between;
@@ -145,23 +144,22 @@
             font-size: 0.9rem;
         }
 
-        /* Gesamte Häuserzeile über die volle Breite */
         .buildings-row {
             display: flex;
             align-items: flex-end;
             justify-content: center;
             width: 100%;
             height: 75%;
-            padding: 0 6px;
-            gap: 6px;
+            padding: 0 10px;
+            gap: 12px;
             z-index: 10;
         }
 
-        /* --- WOHNHOCHHÄUSER GANZ LINKS & GANZ RECHTS --- */
+        /* --- BREITERE WOHNHOCHHÄUSER LINKS & RECHTS --- */
         .apartment-building {
-            flex: 0.85;
-            min-width: 85px;
-            max-width: 180px;
+            flex: 1.1;
+            min-width: 135px;
+            max-width: 240px;
             height: 98%;
             background-color: #8395a7;
             border: 4px solid #222f3e;
@@ -171,8 +169,8 @@
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 6px 0 6px;
-            box-shadow: inset 0 0 18px rgba(0,0,0,0.2);
+            padding: 12px 10px 0 10px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
         }
 
         .apartment-building.right-tower {
@@ -181,9 +179,9 @@
 
         .apt-windows-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 7px;
-            width: 86%;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            width: 90%;
             height: 68%;
         }
 
@@ -191,7 +189,6 @@
             background-color: #2c3e50;
             border: 2px solid #222f3e;
             border-radius: 3px;
-            position: relative;
         }
 
         .apt-win.lit {
@@ -200,7 +197,7 @@
         }
 
         .apt-entrance {
-            width: 46%;
+            width: 42%;
             height: 22%;
             background-color: #576574;
             border: 3px solid #222f3e;
@@ -213,180 +210,39 @@
             content: '';
             position: absolute;
             top: -6px;
-            left: -6px;
-            right: -6px;
+            left: -8px;
+            right: -8px;
             height: 6px;
             background-color: #222f3e;
         }
 
-        /* --- BREITE NACHBARLÄDEN (KONSUM & FRISEUR) --- */
-        .neighbor-shop {
-            flex: 1.45;
-            min-width: 145px;
-            max-width: 290px;
-            height: 76%;
-            border: 4px solid #222f3e;
-            border-bottom: none;
-            border-radius: 8px 8px 0 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 8px 8px 0 8px;
-            position: relative;
-            box-shadow: inset 0 0 18px rgba(0,0,0,0.12);
-        }
-
-        .konsum { background-color: #dff9fb; }
-        .konsum .neighbor-sign { background-color: #009432; color: #ffffff; }
-
-        .friseur { background-color: #f8efba; }
-        .friseur .neighbor-sign { background-color: #222f3e; color: #feca57; }
-
-        .neighbor-sign {
-            width: 94%;
-            padding: 4px 6px;
-            text-align: center;
-            font-weight: 900;
-            font-size: 0.85rem;
-            border: 3px solid #222f3e;
-            border-radius: 5px;
-            margin-bottom: 8px;
-            letter-spacing: 2px;
-        }
-
-        /* Ladenfront mit Tür + großem Schaufenster nebeneinander */
-        .shop-front {
-            width: 96%;
-            height: 76%;
-            margin-top: auto;
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-        }
-
-        .shop-door {
-            width: 30%;
-            height: 92%;
-            background-color: #576574;
-            border: 3px solid #222f3e;
-            border-bottom: none;
-            border-radius: 4px 4px 0 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 6px;
-            position: relative;
-        }
-
-        .door-glass {
-            width: 72%;
-            height: 52%;
-            background-color: #34495e;
-            border: 2px solid #222f3e;
-        }
-
-        .door-handle {
-            width: 4px;
-            height: 12px;
-            background-color: #feca57;
-            position: absolute;
-            right: 4px;
-            top: 56%;
-            border-radius: 2px;
-        }
-
-        .shop-showcase {
-            flex: 1;
-            height: 82%;
-            margin-bottom: 10%;
-            background-color: #2c3e50;
-            border: 3px solid #222f3e;
-            border-radius: 5px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-        }
-
-        /* Schaufenster-Inhalt Konsum */
-        .konsum .shop-showcase::before {
-            content: '';
-            width: 92%;
-            height: 75%;
-            background: repeating-linear-gradient(
-                0deg,
-                #feca57,
-                #feca57 6px,
-                #ff6b6b 6px,
-                #ff6b6b 12px,
-                #1dd1a1 12px,
-                #1dd1a1 18px,
-                transparent 18px,
-                transparent 24px
-            );
-        }
-
-        /* Schaufenster-Inhalt Friseur */
-        .friseur .shop-showcase::before {
-            content: '';
-            width: 85%;
-            height: 75%;
-            background: repeating-linear-gradient(
-                90deg,
-                #7ed6df,
-                #7ed6df 24px,
-                transparent 24px,
-                transparent 34px
-            );
-            border-top: 3px solid #feca57;
-            margin-bottom: 6px;
-        }
-
-        .barber-pole {
-            width: 10px;
-            height: 72%;
-            margin-bottom: 10%;
-            border: 2px solid #222f3e;
-            border-radius: 6px;
-            background: repeating-linear-gradient(
-                -45deg,
-                #ee5253,
-                #ee5253 5px,
-                #ffffff 5px,
-                #ffffff 10px,
-                #2e86de 10px,
-                #2e86de 15px
-            );
-        }
-
-        /* --- DEIN BREITER LADEN IN DER MITTE: MEIN IMBISS (PIZZA & DÖNER) --- */
+        /* --- DEIN SEHR BREITER LADEN IN DER MITTE: MEIN IMBISS (PIZZA & DÖNER) --- */
         .my-imbiss {
-            flex: 2.1;
-            min-width: 210px;
-            max-width: 440px;
+            flex: 2.6;
+            min-width: 320px;
+            max-width: 620px;
             height: 86%;
             background-color: #ff6b6b;
             border: 5px solid #222f3e;
             border-bottom: none;
-            border-radius: 12px 12px 0 0;
+            border-radius: 14px 14px 0 0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 0 10px;
+            padding: 0 14px;
             position: relative;
-            box-shadow: 0 0 25px rgba(0,0,0,0.28);
+            box-shadow: 0 0 28px rgba(0,0,0,0.28);
         }
 
         .imbiss-roof-sign {
             background-color: #feca57;
             color: #222f3e;
             border: 4px solid #222f3e;
-            padding: 4px 20px;
+            padding: 5px 26px;
             font-weight: 900;
-            font-size: 1rem;
+            font-size: 1.15rem;
             border-radius: 8px;
-            margin-top: -16px;
+            margin-top: -18px;
             box-shadow: 0 4px 0 #222f3e;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -397,39 +253,41 @@
 
         .imbiss-sub {
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             color: #ee5253;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
         }
 
         .awning {
-            width: 105%;
-            height: 20px;
+            width: 104%;
+            height: 24px;
             margin-top: 6px;
             border: 4px solid #222f3e;
-            border-radius: 4px;
+            border-radius: 5px;
             background: repeating-linear-gradient(
                 90deg,
                 #ffffff,
-                #ffffff 24px,
-                #ee5253 24px,
-                #ee5253 48px
+                #ffffff 28px,
+                #ee5253 28px,
+                #ee5253 56px
             );
-            box-shadow: 0 4px 6px rgba(0,0,0,0.25);
+            box-shadow: 0 5px 8px rgba(0,0,0,0.25);
         }
 
-        /* Ladenfront mit Eingangstür + großem Schaufenster */
+        /* Ladenfront mit breiter Eingangstür + großem beleuchteten Schaufenster */
         .imbiss-front {
             width: 96%;
-            height: 74%;
+            height: 75%;
             margin-top: auto;
             display: flex;
             align-items: flex-end;
-            gap: 10px;
+            gap: 14px;
         }
 
+        /* BREITE EINGANGSTÜR */
         .imbiss-door {
-            width: 28%;
+            width: 26%;
+            min-width: 72px;
             height: 92%;
             background-color: #feca57;
             border: 4px solid #222f3e;
@@ -443,35 +301,88 @@
         }
 
         .imbiss-door .door-glass {
-            width: 74%;
-            height: 54%;
+            width: 76%;
+            height: 55%;
             background-color: #222f3e;
             border: 3px solid #222f3e;
+            transition: background-color 0.4s ease;
+        }
+
+        .imbiss-door.lit .door-glass {
+            background-color: #ffeaa7;
+            box-shadow: inset 0 0 12px #feca57;
         }
 
         .imbiss-door .door-handle {
-            width: 5px;
-            height: 14px;
+            width: 6px;
+            height: 18px;
             background-color: #ee5253;
-            right: 5px;
-            top: 58%;
+            border: 1px solid #222f3e;
+            position: absolute;
+            right: 6px;
+            top: 56%;
+            border-radius: 3px;
         }
 
-        /* Großes Schaufenster mit Digital-Schild */
+        /* GROSSES SCHAUFENSTER MIT LICHT & THEKE */
         .imbiss-window {
             flex: 1;
-            height: 82%;
-            margin-bottom: 10%;
-            background-color: #222f3e;
+            height: 84%;
+            margin-bottom: 8%;
+            background-color: #1e272e;
             border: 4px solid #222f3e;
             border-radius: 8px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            padding: 8px;
+            padding-top: 10px;
             position: relative;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.85);
+            transition: all 0.4s ease;
+        }
+
+        /* Wenn geöffnet: Warmes Innenlicht im Schaufenster! */
+        .imbiss-window.lit {
+            background: radial-gradient(circle at 50% 25%, #fff6d6 0%, #ffeaa7 55%, #feca57 100%);
+            box-shadow: inset 0 0 25px rgba(255, 200, 50, 0.7), 0 0 20px rgba(255, 234, 167, 0.5);
+        }
+
+        /* Deckenlampen-Lichtkegel im offenen Laden */
+        .window-lights {
+            position: absolute;
+            top: 0;
+            width: 80%;
+            display: flex;
+            justify-content: space-around;
+            opacity: 0.25;
+            transition: opacity 0.4s ease;
+        }
+
+        .imbiss-window.lit .window-lights {
+            opacity: 1;
+        }
+
+        .lamp {
+            width: 24px;
+            height: 8px;
+            background-color: #222f3e;
+            border-radius: 0 0 10px 10px;
+            position: relative;
+        }
+
+        .imbiss-window.lit .lamp::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 6px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px 6px #fff9c4;
         }
 
         /* DAS DIGITALE LED-SCHILD IM SCHAUFENSTER */
@@ -479,18 +390,20 @@
             background-color: #0d0d0d;
             border: 3px solid #576574;
             border-radius: 8px;
-            padding: 8px 14px;
+            padding: 6px 14px;
             cursor: pointer;
             text-align: center;
             transition: all 0.3s ease;
-            box-shadow: inset 0 0 10px #000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            z-index: 5;
+            margin-top: 6px;
         }
 
         .led-text {
             font-family: 'Courier New', Courier, monospace;
             font-weight: 900;
-            font-size: 1.15rem;
-            letter-spacing: 2px;
+            font-size: 1.1rem;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
             transition: all 0.3s ease;
         }
@@ -502,7 +415,7 @@
 
         .led-open {
             border-color: #ff4d4d;
-            box-shadow: 0 0 15px rgba(255, 23, 68, 0.75), inset 0 0 12px rgba(255, 23, 68, 0.5);
+            box-shadow: 0 0 14px rgba(255, 23, 68, 0.8), inset 0 0 10px rgba(255, 23, 68, 0.5);
             animation: neonPulse 1.8s infinite alternate;
         }
 
@@ -511,13 +424,83 @@
             text-shadow:
                 0 0 5px #ff1744,
                 0 0 12px #ff1744,
-                0 0 24px #ff0000,
-                0 0 40px #d50000;
+                0 0 24px #ff0000;
         }
 
         @keyframes neonPulse {
-            from { box-shadow: 0 0 12px rgba(255, 23, 68, 0.6), inset 0 0 10px rgba(255, 23, 68, 0.4); }
-            to   { box-shadow: 0 0 24px rgba(255, 23, 68, 0.95), inset 0 0 18px rgba(255, 23, 68, 0.7); }
+            from { box-shadow: 0 0 10px rgba(255, 23, 68, 0.6), inset 0 0 8px rgba(255, 23, 68, 0.4); }
+            to   { box-shadow: 0 0 22px rgba(255, 23, 68, 0.95), inset 0 0 15px rgba(255, 23, 68, 0.7); }
+        }
+
+        /* INNENRAUM HINTER DEM SCHAUFENSTER: THEKE & DÖNERSPIESS */
+        .shop-interior {
+            width: 100%;
+            height: 46%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            opacity: 0.22; /* Im Dunkeln kaum sichtbar */
+            transition: opacity 0.4s ease;
+        }
+
+        .imbiss-window.lit .shop-interior {
+            opacity: 1; /* Bei Licht klar sichtbar */
+        }
+
+        /* Drehender Dönerspieß im Hintergrund */
+        .doner-spit {
+            width: 24px;
+            height: 36px;
+            background: linear-gradient(90deg, #8d5524 0%, #c68642 45%, #6f3e18 100%);
+            border: 2px solid #222f3e;
+            border-radius: 6px;
+            margin-bottom: -4px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .doner-spit::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 50px;
+            background-color: #bdc3c7;
+            z-index: -1;
+        }
+
+        /* Die Verkaufstheke im Schaufenster */
+        .interior-counter {
+            width: 94%;
+            height: 28px;
+            background: repeating-linear-gradient(
+                90deg,
+                #d35400,
+                #d35400 18px,
+                #e67e22 18px,
+                #e67e22 36px
+            );
+            border: 3px solid #222f3e;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            z-index: 3;
+        }
+
+        .interior-counter::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -4px;
+            right: -4px;
+            height: 6px;
+            background-color: #ecf0f1;
+            border: 2px solid #222f3e;
+            border-radius: 3px;
         }
 
         /* Bürgersteig & Steuerungsleiste unten */
@@ -581,7 +564,7 @@
             <button class="btn-primary" onclick="startGame()">Spiel starten</button>
         </div>
 
-        <!-- 3. AUSSENANSICHT: BREITE STRASSENZEILE -->
+        <!-- 3. AUSSENANSICHT: BREITER IMBISS + 2 HOCHHÄUSER -->
         <div id="street-screen">
             <div class="top-hud">
                 <span>Tag <span id="hud-day">1</span></span>
@@ -590,32 +573,23 @@
             </div>
 
             <div class="buildings-row">
-                <!-- 1. WOHNHOCHHAUS LINKS -->
+                <!-- 1. BREITERES WOHNHOCHHAUS LINKS -->
                 <div class="apartment-building">
                     <div class="apt-windows-grid">
                         <div class="apt-win lit"></div>
                         <div class="apt-win"></div>
-                        <div class="apt-win"></div>
-                        <div class="apt-win lit"></div>
                         <div class="apt-win lit"></div>
                         <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
                     </div>
                     <div class="apt-entrance"></div>
                 </div>
 
-                <!-- 2. KONSUM (LINKS NEBEN DIR) -->
-                <div class="neighbor-shop konsum">
-                    <div class="neighbor-sign">KONSUM</div>
-                    <div class="shop-front">
-                        <div class="shop-door">
-                            <div class="door-glass"></div>
-                            <div class="door-handle"></div>
-                        </div>
-                        <div class="shop-showcase"></div>
-                    </div>
-                </div>
-
-                <!-- 3. DEIN LADEN IN DER MITTE (BREIT, MIT TÜR & SCHAUFENSTER) -->
+                <!-- 2. DEIN SEHR BREITER LADEN IN DER MITTE -->
                 <div class="my-imbiss">
                     <div class="imbiss-roof-sign">
                         Mein Imbiss
@@ -623,36 +597,40 @@
                     </div>
                     <div class="awning"></div>
                     <div class="imbiss-front">
-                        <div class="imbiss-door">
+                        <!-- Breite Eingangstür -->
+                        <div id="imbiss-door" class="imbiss-door">
                             <div class="door-glass"></div>
                             <div class="door-handle"></div>
                         </div>
-                        <div class="imbiss-window">
+
+                        <!-- Großes Schaufenster mit Licht, LED-Schild & Theke -->
+                        <div id="imbiss-window" class="imbiss-window">
+                            <div class="window-lights">
+                                <div class="lamp"></div>
+                                <div class="lamp"></div>
+                                <div class="lamp"></div>
+                            </div>
+
                             <div id="led-sign" class="led-board led-closed" onclick="toggleShopStatus()">
                                 <div id="led-sign-text" class="led-text">GESCHLOSSEN</div>
+                            </div>
+
+                            <div class="shop-interior">
+                                <div class="doner-spit"></div>
+                                <div class="interior-counter"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. FRISEUR (RECHTS NEBEN DIR) -->
-                <div class="neighbor-shop friseur">
-                    <div class="neighbor-sign">FRISEUR</div>
-                    <div class="shop-front">
-                        <div class="shop-showcase"></div>
-                        <div class="barber-pole"></div>
-                        <div class="shop-door">
-                            <div class="door-glass"></div>
-                            <div class="door-handle"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. WOHNHOCHHAUS RECHTS -->
+                <!-- 3. BREITERES WOHNHOCHHAUS RECHTS -->
                 <div class="apartment-building right-tower">
                     <div class="apt-windows-grid">
                         <div class="apt-win"></div>
                         <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
+                        <div class="apt-win lit"></div>
+                        <div class="apt-win"></div>
                         <div class="apt-win lit"></div>
                         <div class="apt-win"></div>
                         <div class="apt-win"></div>
@@ -771,6 +749,8 @@
 
             const sign = document.getElementById('led-sign');
             const signText = document.getElementById('led-sign-text');
+            const win = document.getElementById('imbiss-window');
+            const door = document.getElementById('imbiss-door');
             const hint = document.getElementById('status-hint');
             const btn = document.getElementById('toggle-btn');
 
@@ -778,7 +758,9 @@
                 sign.classList.remove('led-closed');
                 sign.classList.add('led-open');
                 signText.textContent = 'OFFEN';
-                hint.textContent = 'Dein Pizza- & Döner-Imbiss hat geöffnet!';
+                win.classList.add('lit');
+                door.classList.add('lit');
+                hint.textContent = 'Licht ist an & dein Imbiss hat geöffnet!';
                 btn.textContent = 'Laden schließen';
                 btn.style.backgroundColor = '#576574';
                 btn.style.boxShadow = '0 3px 0 #222f3e';
@@ -786,6 +768,8 @@
                 sign.classList.remove('led-open');
                 sign.classList.add('led-closed');
                 signText.textContent = 'GESCHLOSSEN';
+                win.classList.remove('lit');
+                door.classList.remove('lit');
                 hint.textContent = 'Dein Laden ist geschlossen. Tippe auf das Schild!';
                 btn.textContent = 'Auf „OFFEN“ schalten';
                 btn.style.backgroundColor = '#ee5253';
