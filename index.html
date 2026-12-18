@@ -153,3 +153,497 @@
         .comment-card { background: #fff; border-left: 4px solid #feca57; border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; font-size: 0.85rem; }
     </style>
 </head>
+<body>
+    <div id="app-wrapper">
+        <div id="fade-curtain"></div>
+
+        <!-- 1. INTRO -->
+        <div id="intro-screen">
+            <div class="logo-container" id="intro-logo"></div>
+            <h1 class="app-title">Mein Imbiss</h1>
+        </div>
+
+        <!-- 2. MENÜ -->
+        <div id="menu-screen">
+            <h2 style="margin-bottom: 20px; font-size: 2rem;">Willkommen in deinem Imbiss!</h2>
+            <button class="btn-primary" onclick="startGame()">Spiel starten</button>
+        </div>
+
+        <!-- 3. AUSSENANSICHT -->
+        <div id="street-screen">
+            <div class="top-hud">
+                <span>Tag <span id="hud-day">1</span></span>
+                <span>Mein Imbiss • Pizza &amp; Döner</span>
+                <span>Kasse: <span id="hud-money">75,00</span> €</span>
+            </div>
+
+            <div class="buildings-row">
+                <div class="apartment-building">
+                    <div class="apt-windows-grid">
+                        <div class="apt-win lit"></div><div class="apt-win"></div><div class="apt-win lit"></div>
+                        <div class="apt-win"></div><div class="apt-win lit"></div><div class="apt-win"></div>
+                        <div class="apt-win lit"></div><div class="apt-win"></div><div class="apt-win lit"></div>
+                    </div>
+                    <div class="apt-entrance"></div>
+                </div>
+
+                <div class="my-imbiss">
+                    <div class="imbiss-roof-sign">Mein Imbiss<span class="imbiss-sub">PIZZA &amp; DÖNER</span></div>
+                    <div class="awning"></div>
+                    <div class="imbiss-front">
+                        <div id="imbiss-door" class="imbiss-door"><div class="door-glass"></div><div class="door-handle"></div></div>
+                        <div id="imbiss-window" class="imbiss-window">
+                            <div class="window-lights"><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div></div>
+                            <div id="led-sign" class="led-board led-closed" onclick="toggleShopStatus()"><div id="led-sign-text" class="led-text">GESCHLOSSEN</div></div>
+                            <div class="shop-interior-preview"><div class="doner-spit"></div><div class="interior-counter-preview"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="apartment-building right-tower">
+                    <div class="apt-windows-grid">
+                        <div class="apt-win"></div><div class="apt-win lit"></div><div class="apt-win"></div>
+                        <div class="apt-win lit"></div><div class="apt-win"></div><div class="apt-win lit"></div>
+                        <div class="apt-win"></div><div class="apt-win"></div><div class="apt-win lit"></div>
+                    </div>
+                    <div class="apt-entrance"></div>
+                </div>
+            </div>
+
+            <div class="sidewalk">
+                <div class="action-box">
+                    <p id="status-hint" style="font-weight: bold; color: #222f3e; font-size: 0.85rem;">Dein Laden ist geschlossen. Tippe auf das Schild!</p>
+                    <button id="toggle-btn" class="toggle-shop-btn" onclick="toggleShopStatus()">Auf „OFFEN“ schalten</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. INNENRAUM -->
+        <div id="interior-screen">
+            <div class="top-hud">
+                <span>Tag <span id="in-hud-day">1</span> | Platz #<span id="in-hud-rank">12</span></span>
+                <span>Mein Imbiss • Hinter der Theke</span>
+                <span>Kasse: <span id="in-hud-money">75,00</span> €</span>
+            </div>
+
+            <!-- VERMIETER (NUR TAG 1) -->
+            <div id="landlord-layer">
+                <div class="landlord-container">
+                    <svg class="landlord-character" viewBox="0 0 160 220" xmlns="http://w3.org">
+                        <path d="M 25 220 L 32 135 Q 80 120 128 135 L 135 220 Z" fill="#2c3e50" stroke="#1a252f" stroke-width="4"/>
+                        <polygon points="65,130 95,130 80,185" fill="#fff"/>
+                        <polygon points="76,135 84,135 86,175 80,183 74,175" fill="#c0392b"/>
+                        <rect x="68" y="108" width="24" height="26" rx="6" fill="#f1c27d" stroke="#1a252f" stroke-width="3"/>
+                        <ellipse cx="80" cy="76" rx="34" ry="40" fill="#f1c27d" stroke="#1a252f" stroke-width="4"/>
+                        <path d="M 46 68 Q 48 30 80 30 Q 112 30 114 68 Q 105 48 80 48 Q 55 48 46 68 Z" fill="#576574" stroke="#1a252f" stroke-width="3"/>
+                        <circle cx="67" cy="74" r="9" fill="rgba(255,255,255,0.3)" stroke="#1a252f" stroke-width="2.5"/>
+                        <circle cx="93" cy="74" r="9" fill="rgba(255,255,255,0.3)" stroke="#1a252f" stroke-width="2.5"/>
+                        <line x1="76" y1="74" x2="84" y2="74" stroke="#1a252f" stroke-width="2.5"/>
+                        <circle cx="67" cy="74" r="2.5" fill="#1a252f"/>
+                        <circle cx="93" cy="74" r="2.5" fill="#1a252f"/>
+                        <path d="M 68 92 Q 80 87 92 92" stroke="#576574" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <path d="M 70 98 Q 80 106 90 98" stroke="#1a252f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                    <div class="landlord-dialog">
+                        <span class="landlord-badge">Dein Vermieter</span>
+                        <p class="landlord-text">
+                            „Hallo und herzlich willkommen! Ich bin dein <strong>Vermieter</strong>. Mach unbedingt <strong>bevor du den Tag beginnst oder nach Feierabend</strong> deine <strong>Bestellungen für den nächsten Tag</strong> fertig – sonst stehst du morgen ohne Ware da! Auf dem Ladentisch liegt das Buch <strong>‚Bestellungen‘</strong> – darin findest du alle Zutaten, Lizenzen und dein Ranking mit Kommentaren.“
+                        </p>
+                        <button class="landlord-ok-btn" onclick="dismissLandlord()">Verstanden, vielen Dank!</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="counter-hotspots">
+                <button class="outside-btn" onclick="goOutsideWithFade()">Feierabend / Nach draußen</button>
+                <div class="orders-book" onclick="openOrdersBook()">
+                    <div class="book-hint-badge">Tippen</div>
+                    <div class="book-label"><span>Bestellungen</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. BUCH BESTELLUNGEN -->
+        <div id="book-modal">
+            <div class="open-book">
+                <div class="book-header">
+                    <div class="book-tabs">
+                        <button id="tab-orders" class="book-tab active" onclick="switchBookTab('orders')">Waren-Abos &amp; Lizenzen</button>
+                        <button id="tab-ranking" class="book-tab" onclick="switchBookTab('ranking')">Ranking &amp; Kommentare</button>
+                    </div>
+                    <button class="close-book-btn" onclick="closeOrdersBook()">Schließen</button>
+                </div>
+
+                <div id="book-page-orders" class="book-content">
+                    <div class="abo-summary">
+                        <span>Kasse: <strong id="book-money">75,00 €</strong> | Platz: <strong id="book-rank">#12</strong></span>
+                        <span>Tägliche Abo-Kosten (morgen): <strong id="book-daily-cost" style="color:#c0392b;">0,00 €</strong></span>
+                    </div>
+                    <div id="catalog-container"></div>
+                </div>
+
+                <div id="book-page-ranking" class="book-content" style="display: none;">
+                    <div class="ranking-header">
+                        <div>
+                            <strong>Imbiss-Ranking in der Stadt</strong>
+                            <div style="font-size:0.78rem;color:#7f8c8d;">Bessere Zutaten &amp; Lizenzen steigern deinen Platz!</div>
+                        </div>
+                        <div style="font-size:1.15rem;font-weight:900;color:#e67e22;">Platz #<span id="rank-big">12</span></div>
+                    </div>
+                    <div class="comment-card"><strong>Vermieter:</strong> „Top-Lage bei den Hochhäusern! Wenn Döner und Pizza schmecken, steigst du schnell in die Top 4 auf.“</div>
+                    <div class="comment-card" style="border-left-color:#bdc3c7;color:#7f8c8d;">Noch keine Gästekommentare – starte deinen Verkauf!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createIntroLogo() {
+            const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+            const ctx = c.getContext('2d'), s = 512 / 200;
+            ctx.beginPath(); ctx.arc(100*s, 100*s, 92*s, 0, Math.PI * 2); ctx.fillStyle = '#fff3e0'; ctx.fill(); ctx.lineWidth = 6*s; ctx.strokeStyle = '#222f3e'; ctx.stroke();
+            ctx.fillStyle = '#ff6b6b'; ctx.fillRect(42*s, 88*s, 116*s, 68*s); ctx.strokeRect(42*s, 88*s, 116*s, 68*s);
+            ctx.fillStyle = '#222f3e'; ctx.fillRect(55*s, 96*s, 90*s, 34*s);
+            ctx.fillStyle = '#feca57'; ctx.fillRect(48*s, 130*s, 104*s, 10*s); ctx.strokeRect(48*s, 130*s, 104*s, 10*s);
+            ctx.beginPath(); ctx.moveTo(32*s, 88*s); ctx.lineTo(46*s, 56*s); ctx.lineTo(154*s, 56*s); ctx.lineTo(168*s, 88*s); ctx.closePath(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ee5253'; ctx.fillRect(60*s, 56*s, 16*s, 32*s); ctx.fillRect(92*s, 56*s, 16*s, 32*s); ctx.fillRect(124*s, 56*s, 16*s, 32*s);
+            ctx.fillStyle = '#feca57'; ctx.fillRect(68*s, 36*s, 64*s, 20*s); ctx.strokeRect(68*s, 36*s, 64*s, 20*s);
+            ctx.fillStyle = '#222f3e'; ctx.font = 'bold ' + (11*s) + 'px Arial'; ctx.textAlign = 'center'; ctx.fillText('IMBISS', 100*s, 50*s);
+            const img = document.createElement('img'); img.src = c.toDataURL('image/png'); img.style.width = '100%'; img.style.height = '100%';
+            document.getElementById('intro-logo').appendChild(img);
+        }
+        createIntroLogo();
+
+        // --- DATENMODELL FÜR ALLE RUBRIKEN & VARIANTEN ---
+        const KATALOG = {
+            drehspiess: {
+                titel: 'Drehspieße (Rind/Kalb)', typ: 'single',
+                items: [
+                    { id: 'ds1', name: '1. Gewöhnlicher Hackfleischdöner', desc: 'Gut, aber nicht überwältigend.', preis: 10, lizenz: 0, minRank: 99, bonus: 0 },
+                    { id: 'ds2', name: '2. Hackfleischdöner mit Fleischmischung', desc: 'Gut und schmeckt besser – zieht ein klein wenig mehr Käufer an.', preis: 14, lizenz: 35, minRank: 99, bonus: 1 },
+                    { id: 'ds3', name: '3. Hackfleisch & richtige Fleischscheiben', desc: 'Schmeckt noch besser und zieht etwas mehr Käufer an.', preis: 19, lizenz: 70, minRank: 99, bonus: 2 },
+                    { id: 'ds4', name: '4. Drehspieß mit Jungbullenfleisch', desc: 'Schmeckt außerordentlich gut und zieht viele Käufer an.', preis: 26, lizenz: 130, minRank: 4, bonus: 3 },
+                    { id: 'ds5', name: '5. Drehspieß besondere Fleischmischung', desc: 'Hebt sich von allen Imbissen ab! Zieht stärkste Kaufkraft und Leute an.', preis: 35, lizenz: 220, minRank: 4, bonus: 5 }
+                ]
+            },
+            haehnchen: {
+                titel: 'Hähnchendrehspieß', typ: 'single',
+                items: [
+                    { id: 'hd1', name: '1. Klassischer Hähnchendrehspieß', desc: 'Solider Standard für Geflügel-Fans.', preis: 9, lizenz: 0, minRank: 99, bonus: 0 },
+                    { id: 'hd2', name: '2. Würziger Hähnchenbrust-Spieß', desc: 'Saftiger und besser gewürzt – mehr Stammgäste.', preis: 14, lizenz: 40, minRank: 99, bonus: 1 },
+                    { id: 'hd3', name: '3. Premium-Hähnchenfilet-Spieß', desc: 'Zartes Filetfleisch – zieht viele kaufkräftige Gäste an.', preis: 20, lizenz: 85, minRank: 99, bonus: 2 }
+                ]
+            },
+            kaese: {
+                titel: 'Käse', typ: 'single',
+                items: [
+                    { id: 'k1', name: '1. Gewöhnlicher Instant-Käse', desc: 'Geht so, weder gut noch schlecht.', preis: 5, lizenz: 0, minRank: 99, bonus: 0 },
+                    { id: 'k2', name: '2. Pizza-Käse aus dem Discounter', desc: 'Schmeckt besser, noch nicht ideal. Zieht wenige kaufkräftigere Leute an, Ranking steigt minimal.', preis: 8, lizenz: 25, minRank: 99, bonus: 1 },
+                    { id: 'k3', name: '3. Echter Pizza-Käse vom Lieferanten', desc: 'Echter guter Pizzageschmack! Zieht viele Kaufkräftige an, Ranking geht deutlich höher.', preis: 12, lizenz: 55, minRank: 99, bonus: 2 },
+                    { id: 'k4', name: '4. Echter Gouda mit Parmesan-Mischung', desc: 'Schmeckt außerordentlich gut, sehr viele Kaufkräftige und deutlicher Ranking-Anstieg.', preis: 17, lizenz: 95, minRank: 99, bonus: 3 },
+                    { id: 'k5', name: '5. Besondere Käsemischung mit Mozzarella', desc: 'Unbestechlich gut! Ganz viele Kaufkräftige und starkes Ranking.', preis: 23, lizenz: 150, minRank: 6, bonus: 4 },
+                    { id: 'k6', name: '6. Käsemischung direkt aus Italien', desc: 'Sehr starkes Ranking und maximale kaufkräftige Gäste!', preis: 30, lizenz: 240, minRank: 4, bonus: 5 }
+                ]
+            },
+            pizzateig: {
+                titel: 'Pizzateig (Ballen)', typ: 'single',
+                items: [
+                    { id: 'pt1', name: '1. Standard-Pizzateigballen', desc: 'Einfacher Teig für den täglichen Start.', preis: 5, lizenz: 0, minRank: 99, bonus: 0 },
+                    { id: 'pt2', name: '2. Luftiger Hefeteig (48h gereift)', desc: 'Deutlich fluffiger! Mehr Ranking und mehr Leute.', preis: 9, lizenz: 30, minRank: 99, bonus: 1 },
+                    { id: 'pt3', name: '3. Steinofen-Spezialteig', desc: 'Deutlich knackiger und fluffig zugleich! Starkes Ranking und viele Gäste.', preis: 14, lizenz: 75, minRank: 99, bonus: 2 }
+                ]
+            },
+            fladenbrot: {
+                titel: 'Frische Fladenbrote', typ: 'single',
+                items: [
+                    { id: 'fb1', name: '1. Einfaches Fladenbrot', desc: 'Frisch geliefert, klassische Größe.', preis: 4, lizenz: 0, minRank: 99, bonus: 0 },
+                    { id: 'fb2', name: '2. Sesam-Fladenbrot vom Bäcker', desc: 'Knuspriger und aromatischer – mehr Ranking und Leute.', preis: 7, lizenz: 28, minRank: 99, bonus: 1 },
+                    { id: 'fb3', name: '3. Steinofen-Fladenbrot mit Schwarzkümmel', desc: 'Außen kross, innen weich – starkes Ranking und noch mehr Leute.', preis: 11, lizenz: 65, minRank: 99, bonus: 2 }
+                ]
+            }
+        };
+
+        const SOSSEN = [
+            { id: 's_kraeuter', name: 'Kräutersoße', preis: 3, lizenz: 0, minRank: 99 },
+            { id: 's_tomate', name: 'Tomaten-Pizzasoße', preis: 3, lizenz: 0, minRank: 99 },
+            { id: 's_knoblauch', name: 'Knoblauchsoße', preis: 4, lizenz: 20, minRank: 10 },
+            { id: 's_cocktail', name: 'Cocktailsoße', preis: 4, lizenz: 35, minRank: 8 },
+            { id: 's_chili', name: 'Chilisoße', preis: 5, lizenz: 50, minRank: 6 }
+        ];
+
+        const KRAEUTER_BELAEGE = [
+            { id: 'b_salami', name: 'Salami', preis: 3, lizenz: 0, minRank: 99 },
+            { id: 'b_gurke', name: 'Gurke', preis: 2, lizenz: 12, minRank: 11 },
+            { id: 'b_zwiebel', name: 'Zwiebel', preis: 2, lizenz: 12, minRank: 11 },
+            { id: 'b_weisskohl', name: 'Weißkohl', preis: 2, lizenz: 15, minRank: 10 },
+            { id: 'b_rotkohl', name: 'Rotkohl', preis: 2, lizenz: 15, minRank: 10 },
+            { id: 'b_tomate', name: 'Tomate', preis: 2, lizenz: 18, minRank: 9 },
+            { id: 'b_knoblauch', name: 'Knoblauch', preis: 2, lizenz: 20, minRank: 9 },
+            { id: 'b_schinken', name: 'Schinken', preis: 3, lizenz: 25, minRank: 8 },
+            { id: 'b_pilze', name: 'Pilze', preis: 3, lizenz: 25, minRank: 8 },
+            { id: 'b_peperoni', name: 'Peperoni', preis: 3, lizenz: 30, minRank: 7 },
+            { id: 'b_oliven', name: 'Oliven', preis: 3, lizenz: 35, minRank: 7 },
+            { id: 'b_ananas', name: 'Ananas', preis: 3, lizenz: 40, minRank: 6 },
+            { id: 'b_thunfisch', name: 'Thunfisch', preis: 4, lizenz: 45, minRank: 6 },
+            { id: 'b_chili', name: 'Chili', preis: 3, lizenz: 50, minRank: 5 },
+            { id: 'b_brokkoli', name: 'Brokkoli', preis: 3, lizenz: 55, minRank: 5 },
+            { id: 'b_basilikum', name: 'Basilikum', preis: 3, lizenz: 60, minRank: 4 },
+            { id: 'b_bacon', name: 'Bacon', preis: 4, lizenz: 70, minRank: 4 },
+            { id: 'b_haehnchen', name: 'Hähnchenbrustfiletstücke', preis: 5, lizenz: 80, minRank: 3 },
+            { id: 'b_aubergine', name: 'Aubergine', preis: 4, lizenz: 90, minRank: 3 },
+            { id: 'b_sardellen', name: 'Sardellen', preis: 5, lizenz: 110, minRank: 2 },
+            { id: 'b_feige', name: 'Feige', preis: 6, lizenz: 140, minRank: 2 }
+        ];
+
+        // --- LOKALER SPIELSTAND (STARTGELD 75 €) ---
+        let saveData = JSON.parse(localStorage.getItem('meinImbissSaveV2')) || {
+            geld: 75,
+            tag: 1,
+            ranking: 12,
+            vermieterGesehen: false,
+            lizenzen: ['ds1', 'hd1', 'k1', 'pt1', 'fb1', 's_kraeuter', 's_tomate', 'b_salami'],
+            abos: {
+                drehspiess: null,
+                haehnchen: null,
+                kaese: null,
+                pizzateig: null,
+                fladenbrot: null,
+                sossen: ['s_kraeuter', 's_tomate'],
+                belaege: ['b_salami'],
+                pommes: true // Pommes immer automatisch
+            }
+        };
+
+        let istOffen = false, isTransitioning = false, openCat = 'drehspiess';
+        function speichereLokal() { localStorage.setItem('meinImbissSaveV2', JSON.stringify(saveData)); }
+
+        setTimeout(() => {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('menu-screen').style.display = 'flex';
+        }, 5000);
+
+        function startGame() {
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('street-screen').style.display = 'flex';
+            updateAllUI();
+        }
+
+        function berechneTagesAboKosten() {
+            let summe = 4; // Pommes automatisch (4,00 € / Tag)
+            Object.keys(KATALOG).forEach(catKey => {
+                const selId = saveData.abos[catKey];
+                if (selId) {
+                    const found = KATALOG[catKey].items.find(i => i.id === selId);
+                    if (found) summe += found.preis;
+                }
+            });
+            saveData.abos.sossen.forEach(id => { const f = SOSSEN.find(x => x.id === id); if (f) summe += f.preis; });
+            saveData.abos.belaege.forEach(id => { const f = KRAEUTER_BELAEGE.find(x => x.id === id); if (f) summe += f.preis; });
+            return summe;
+        }
+
+        function toggleShopStatus() {
+            if (isTransitioning || istOffen) return;
+
+            // Am Tag 2+ werden vor Tagesbeginn die laufenden Abo-Bestellungen abgebucht
+            if (saveData.tag > 1) {
+                const kosten = berechneTagesAboKosten();
+                if (saveData.geld < kosten) {
+                    alert('Zu wenig Geld für deine tägliche Warenlieferung (' + kosten.toFixed(2).replace('.', ',') + ' €)! Reduziere erst deine Abos im Buch.');
+                    return;
+                }
+                saveData.geld -= kosten;
+                speichereLokal();
+            }
+
+            istOffen = true;
+            updateAllUI();
+            isTransitioning = true;
+            setTimeout(() => {
+                const curtain = document.getElementById('fade-curtain');
+                curtain.classList.add('active');
+                setTimeout(() => {
+                    document.getElementById('street-screen').style.display = 'none';
+                    document.getElementById('interior-screen').style.display = 'flex';
+                    updateAllUI();
+                    document.getElementById('landlord-layer').style.display = (!saveData.vermieterGesehen && saveData.tag === 1) ? 'flex' : 'none';
+                    setTimeout(() => { curtain.classList.remove('active'); isTransitioning = false; }, 150);
+                }, 1200);
+            }, 1200);
+        }
+
+        function dismissLandlord() {
+            saveData.vermieterGesehen = true;
+            speichereLokal();
+            document.getElementById('landlord-layer').style.display = 'none';
+        }
+
+        function goOutsideWithFade() {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            const curtain = document.getElementById('fade-curtain');
+            curtain.classList.add('active');
+            setTimeout(() => {
+                istOffen = false;
+                saveData.tag += 1; // Nächster Tag beginnt
+                speichereLokal();
+                document.getElementById('interior-screen').style.display = 'none';
+                document.getElementById('street-screen').style.display = 'flex';
+                updateAllUI();
+                setTimeout(() => { curtain.classList.remove('active'); isTransitioning = false; }, 150);
+            }, 1200);
+        }
+
+        // --- BUCH RENDERING & LIZENZEN ---
+        function openOrdersBook() { renderCatalog(); document.getElementById('book-modal').style.display = 'flex'; }
+        function closeOrdersBook() { document.getElementById('book-modal').style.display = 'none'; }
+        function switchBookTab(tab) {
+            document.getElementById('tab-orders').classList.toggle('active', tab === 'orders');
+            document.getElementById('tab-ranking').classList.toggle('active', tab === 'ranking');
+            document.getElementById('book-page-orders').style.display = tab === 'orders' ? 'block' : 'none';
+            document.getElementById('book-page-ranking').style.display = tab === 'ranking' ? 'block' : 'none';
+        }
+
+        function toggleCat(key) { openCat = (openCat === key) ? null : key; renderCatalog(); }
+
+        function buyLicense(id, preis) {
+            if (saveData.geld < preis) { alert('Nicht genug Geld angespart für diese Käuferlizenz!'); return; }
+            saveData.geld -= preis;
+            if (!saveData.lizenzen.includes(id)) saveData.lizenzen.push(id);
+            speichereLokal(); renderCatalog(); updateAllUI();
+        }
+
+        function selectSingleAbo(catKey, id) {
+            saveData.abos[catKey] = (saveData.abos[catKey] === id) ? null : id;
+            speichereLokal(); renderCatalog(); updateAllUI();
+        }
+
+        function toggleMultiAbo(group, id) {
+            const arr = saveData.abos[group];
+            const idx = arr.indexOf(id);
+            if (idx > -1) arr.splice(idx, 1); else arr.push(id);
+            speichereLokal(); renderCatalog(); updateAllUI();
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalog-container');
+            container.innerHTML = '';
+
+            // 1. Hauptkategorien (Drehspieß, Hähnchen, Käse, Teig, Fladenbrot)
+            Object.keys(KATALOG).forEach(key => {
+                const cat = KATALOG[key];
+                const activeItem = cat.items.find(i => i.id === saveData.abos[key]);
+                const card = document.createElement('div');
+                card.className = 'cat-card';
+                card.innerHTML = `<div class="cat-header" onclick="toggleCat('${key}')">
+                    <span>${cat.titel}</span>
+                    <span style="font-size:0.78rem;color:#27ae60;">${activeItem ? 'Abo: ' + activeItem.name : 'Kein Abo aktiv'} ▼</span>
+                </div>`;
+                const body = document.createElement('div');
+                body.className = 'cat-body' + (openCat === key ? ' open' : '');
+
+                cat.items.forEach(item => {
+                    const hasLic = saveData.lizenzen.includes(item.id);
+                    const rankOk = saveData.ranking <= item.minRank;
+                    const isSelected = saveData.abos[key] === item.id;
+                    const row = document.createElement('div');
+                    row.className = 'variant-row' + (!hasLic ? ' locked' : '') + (isSelected ? ' selected' : '');
+
+                    let actionHtml = '';
+                    if (hasLic) {
+                        actionHtml = `<button class="btn-abo ${isSelected ? 'active' : ''}" onclick="selectSingleAbo('${key}','${item.id}')">
+                            ${isSelected ? '✓ Läuft im Abo (' + item.preis + '€/Tag)' : 'Fortlaufend bestellen (' + item.preis + '€/Tag)'}
+                        </button>`;
+                    } else {
+                        const reqText = item.minRank < 99 ? ` | Benötigt Platz #${item.minRank}` : '';
+                        actionHtml = `<span style="font-size:0.72rem;color:#c0392b;font-weight:bold;">🔒 Gesperrt${reqText}</span>
+                        <button class="btn-lic" ${!rankOk ? 'disabled' : ''} onclick="buyLicense('${item.id}',${item.lizenz})">
+                            Lizenz kaufen (${item.lizenz} €)
+                        </button>`;
+                    }
+
+                    row.innerHTML = `<div class="variant-info"><h4>${item.name}</h4><p>${item.desc}</p></div><div class="variant-actions">${actionHtml}</div>`;
+                    body.appendChild(row);
+                });
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+
+            // 2. Soßen
+            container.appendChild(buildMultiSection('sossen', 'Soßen (Kräuter, Tomate, Knoblauch, Cocktail, Chili)', SOSSEN));
+            // 3. Kräuter & Beläge (21 Sorten)
+            container.appendChild(buildMultiSection('belaege', 'Kräuter & Beläge (21 Sorten)', KRAEUTER_BELAEGE));
+            // 4. Pommes (Immer automatisch)
+            const pommesCard = document.createElement('div');
+            pommesCard.className = 'cat-card';
+            pommesCard.innerHTML = `<div class="cat-header" style="cursor:default;"><span>🍟 Pommes Frites</span><span style="color:#27ae60;font-size:0.8rem;">✓ Immer automatisch im Abo (4,00 €/Tag)</span></div>`;
+            container.appendChild(pommesCard);
+
+            updateAllUI();
+        }
+
+        function buildMultiSection(groupKey, titel, list) {
+            const card = document.createElement('div');
+            card.className = 'cat-card';
+            const count = saveData.abos[groupKey].length;
+            card.innerHTML = `<div class="cat-header" onclick="toggleCat('${groupKey}')">
+                <span>${titel}</span>
+                <span style="font-size:0.78rem;color:#27ae60;">${count} im Dauer-Abo ▼</span>
+            </div>`;
+            const body = document.createElement('div');
+            body.className = 'cat-body' + (openCat === groupKey ? ' open' : '');
+            const grid = document.createElement('div');
+            grid.className = 'tag-grid';
+
+            list.forEach(item => {
+                const hasLic = saveData.lizenzen.includes(item.id);
+                const rankOk = saveData.ranking <= item.minRank;
+                const isActive = saveData.abos[groupKey].includes(item.id);
+                const box = document.createElement('div');
+                box.className = 'variant-row' + (!hasLic ? ' locked' : '') + (isActive ? ' selected' : '');
+                let btn = '';
+                if (hasLic) {
+                    btn = `<button class="btn-abo ${isActive ? 'active' : ''}" onclick="toggleMultiAbo('${groupKey}','${item.id}')">${isActive ? '✓ Abo aktiv' : '+ Abo'} (${item.preis}€)</button>`;
+                } else {
+                    btn = `<button class="btn-lic" ${!rankOk ? 'disabled' : ''} onclick="buyLicense('${item.id}',${item.lizenz})">🔒 Lizenz ${item.lizenz}€ (Platz #${item.minRank})</button>`;
+                }
+                box.innerHTML = `<div class="variant-info"><h4>${item.name}</h4></div><div class="variant-actions">${btn}</div>`;
+                grid.appendChild(box);
+            });
+            body.appendChild(grid);
+            card.appendChild(body);
+            return card;
+        }
+
+        function updateAllUI() {
+            const geldText = saveData.geld.toFixed(2).replace('.', ',');
+            const aboText = berechneTagesAboKosten().toFixed(2).replace('.', ',');
+            document.getElementById('hud-day').textContent = saveData.tag;
+            document.getElementById('hud-money').textContent = geldText;
+            document.getElementById('in-hud-day').textContent = saveData.tag;
+            document.getElementById('in-hud-money').textContent = geldText;
+            document.getElementById('in-hud-rank').textContent = saveData.ranking;
+            document.getElementById('book-money').textContent = geldText + ' €';
+            document.getElementById('book-rank').textContent = '#' + saveData.ranking;
+            document.getElementById('rank-big').textContent = saveData.ranking;
+            document.getElementById('book-daily-cost').textContent = aboText + ' €';
+
+            const sign = document.getElementById('led-sign'), signText = document.getElementById('led-sign-text');
+            const win = document.getElementById('imbiss-window'), door = document.getElementById('imbiss-door');
+            const hint = document.getElementById('status-hint'), btn = document.getElementById('toggle-btn');
+
+            if (istOffen) {
+                sign.classList.replace('led-closed', 'led-open'); signText.textContent = 'OFFEN';
+                win.classList.add('lit'); door.classList.add('lit');
+                hint.textContent = 'Laden geöffnet! Du gehst jetzt hinter die Theke...';
+                btn.textContent = 'Geöffnet...'; btn.style.backgroundColor = '#2ecc71';
+            } else {
+                sign.classList.replace('led-open', 'led-closed'); signText.textContent = 'GESCHLOSSEN';
+                win.classList.remove('lit'); door.classList.remove('lit');
+                hint.textContent = `Tag ${saveData.tag} • Tägliche Abo-Kosten: ${aboText} €. Tippe auf das Schild!`;
+                btn.textContent = 'Auf „OFFEN“ schalten'; btn.style.backgroundColor = '#ee5253';
+            }
+        }
+    </script>
+</body>
+</html>
