@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Mein Imbiss">
     <title>Mein Imbiss</title>
     <link rel="manifest" href="./manifest.json">
-    <link rel="apple-touch-icon" href="https://flaticon.com">
+    <link rel="apple-touch-icon" href="./icon-192.png">
     <style>
         * {
             box-sizing: border-box;
@@ -27,7 +27,7 @@
             background-color: #1a1a1a;
         }
 
-        /* --- 5-SEKUNDEN INTRO --- */
+        /* --- 1. 5-SEKUNDEN INTRO --- */
         #intro-screen {
             position: fixed;
             top: 0;
@@ -52,14 +52,14 @@
         }
 
         .logo-container {
-            width: 180px;
-            height: 180px;
+            width: 170px;
+            height: 170px;
             margin-bottom: 20px;
             filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
         }
 
         .app-title {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-weight: 900;
             color: #ffffff;
             text-transform: uppercase;
@@ -69,8 +69,8 @@
             padding: 0 15px;
         }
 
-        /* --- HAUPTBILDSCHIRM --- */
-        #game-screen {
+        /* --- 2. HAUPTMENÜ --- */
+        #menu-screen {
             width: 100%;
             height: 100%;
             background-color: #feca57;
@@ -83,7 +83,7 @@
             text-align: center;
         }
 
-        #start-btn {
+        .btn-primary {
             padding: 18px 45px;
             font-size: 1.5rem;
             font-weight: bold;
@@ -96,7 +96,7 @@
             transition: transform 0.1s;
         }
 
-        #start-btn:active {
+        .btn-primary:active {
             transform: translateY(4px);
             box-shadow: 0 2px 0 #b33939;
         }
@@ -114,33 +114,432 @@
             display: none;
         }
 
-        .local-badge {
-            position: fixed;
-            bottom: 12px;
-            font-size: 0.8rem;
-            color: rgba(34, 47, 62, 0.7);
-            font-weight: 600;
+        /* --- 3. AUSSENANSICHT STRASSE & LÄDEN --- */
+        #street-screen {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(180deg, #48dbfb 0%, #c8d6e5 65%, #576574 65%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Obere Statusleiste */
+        .top-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(34, 47, 62, 0.85);
+            color: white;
+            font-weight: bold;
+            z-index: 20;
+            font-size: 1rem;
+        }
+
+        /* Häuserzeile */
+        .buildings-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            width: 100%;
+            height: 68%;
+            padding: 0 5px;
+            gap: 6px;
+            z-index: 10;
+        }
+
+        /* Nachbarhäuser (Konsum & Friseur) */
+        .neighbor-shop {
+            flex: 1;
+            max-width: 160px;
+            height: 82%;
+            border: 4px solid #222f3e;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 12px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.15);
+        }
+
+        /* KONSUM (Links) */
+        .konsum {
+            background-color: #dff9fb;
+        }
+
+        .konsum .neighbor-sign {
+            background-color: #009432;
+            color: #ffffff;
+        }
+
+        /* FRISEUR (Rechts) */
+        .friseur {
+            background-color: #f8efba;
+        }
+
+        .friseur .neighbor-sign {
+            background-color: #222f3e;
+            color: #feca57;
+        }
+
+        .neighbor-sign {
+            width: 88%;
+            padding: 6px 4px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.85rem;
+            border: 3px solid #222f3e;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .neighbor-window {
+            width: 75%;
+            height: 35%;
+            background-color: #2c3e50;
+            border: 3px solid #222f3e;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        /* Regale im Konsum-Fenster */
+        .konsum .neighbor-window::before {
+            content: '';
+            width: 90%;
+            height: 60%;
+            background: repeating-linear-gradient(
+                0deg,
+                #feca57,
+                #feca57 6px,
+                #ff6b6b 6px,
+                #ff6b6b 12px,
+                transparent 12px,
+                transparent 18px
+            );
+        }
+
+        /* Spiegel im Friseur-Fenster */
+        .friseur .neighbor-window::before {
+            content: '';
+            width: 55%;
+            height: 75%;
+            background-color: #7ed6df;
+            border: 2px solid #feca57;
+            margin-bottom: 6px;
+        }
+
+        .neighbor-window::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -20px;
+            width: 140%;
+            height: 20px;
+            background: rgba(255,255,255,0.18);
+            transform: rotate(-15deg);
+        }
+
+        .door-area {
+            width: 80%;
+            height: 32%;
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 6px;
+        }
+
+        .neighbor-door {
+            width: 55%;
+            height: 100%;
+            background-color: #636e72;
+            border: 3px solid #222f3e;
+            border-bottom: none;
+        }
+
+        /* Typischer Friseur-Pfosten (Barber Pole) rechts neben der Tür */
+        .barber-pole {
+            width: 14px;
+            height: 75%;
+            margin-bottom: 8px;
+            border: 2px solid #222f3e;
+            border-radius: 6px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #ee5253,
+                #ee5253 6px,
+                #ffffff 6px,
+                #ffffff 12px,
+                #2e86de 12px,
+                #2e86de 18px
+            );
+        }
+
+        /* DEIN EIGENER IMBISS (PIZZA & DÖNER) IN DER MITTE */
+        .my-imbiss {
+            flex: 1.6;
+            max-width: 290px;
+            height: 92%;
+            background-color: #ff6b6b;
+            border: 5px solid #222f3e;
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 0 25px rgba(0,0,0,0.25);
+        }
+
+        /* Dachschild */
+        .imbiss-roof-sign {
+            background-color: #feca57;
+            color: #222f3e;
+            border: 4px solid #222f3e;
+            padding: 5px 14px;
+            font-weight: 900;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            margin-top: -18px;
+            box-shadow: 0 4px 0 #222f3e;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        .imbiss-sub {
+            display: block;
+            font-size: 0.72rem;
+            color: #ee5253;
+            letter-spacing: 1.5px;
+        }
+
+        /* Rot-weiße Markise */
+        .awning {
+            width: 104%;
+            height: 26px;
+            margin-top: 8px;
+            border: 4px solid #222f3e;
+            border-radius: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ffffff,
+                #ffffff 20px,
+                #ee5253 20px,
+                #ee5253 40px
+            );
+            box-shadow: 0 5px 8px rgba(0,0,0,0.25);
+        }
+
+        /* Großes Verkaufsfenster */
+        .service-window {
+            width: 84%;
+            height: 44%;
+            background-color: #222f3e;
+            border: 4px solid #222f3e;
+            border-radius: 6px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 10px;
+        }
+
+        /* DAS DIGITALE LED-SCHILD */
+        .led-board {
+            background-color: #0d0d0d;
+            border: 4px solid #576574;
+            border-radius: 8px;
+            padding: 10px 14px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px #000;
+        }
+
+        .led-text {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        /* Zustand: GESCHLOSSEN (dunkel, aus) */
+        .led-closed .led-text {
+            color: #4a2525;
+            text-shadow: none;
+        }
+
+        /* Zustand: OFFEN (Rotes LED-Leuchten!) */
+        .led-open {
+            border-color: #ff4d4d;
+            box-shadow: 0 0 15px rgba(255, 23, 68, 0.7), inset 0 0 12px rgba(255, 23, 68, 0.5);
+            animation: neonPulse 1.8s infinite alternate;
+        }
+
+        .led-open .led-text {
+            color: #ff1744;
+            text-shadow:
+                0 0 5px #ff1744,
+                0 0 12px #ff1744,
+                0 0 24px #ff0000,
+                0 0 40px #d50000;
+        }
+
+        @keyframes neonPulse {
+            from {
+                box-shadow: 0 0 12px rgba(255, 23, 68, 0.6), inset 0 0 10px rgba(255, 23, 68, 0.4);
+            }
+            to {
+                box-shadow: 0 0 24px rgba(255, 23, 68, 0.95), inset 0 0 18px rgba(255, 23, 68, 0.7);
+            }
+        }
+
+        /* Verkaufstheke außen */
+        .counter-ledge {
+            width: 92%;
+            height: 14px;
+            background-color: #feca57;
+            border: 4px solid #222f3e;
+            border-radius: 4px;
+            margin-top: -2px;
+        }
+
+        /* Bürgersteig & Straße */
+        .sidewalk {
+            width: 100%;
+            height: 32%;
+            background-color: #95a5a6;
+            border-top: 6px solid #7f8c8d;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            z-index: 15;
+        }
+
+        .action-box {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 12px 20px;
+            border-radius: 16px;
+            border: 3px solid #222f3e;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            max-width: 360px;
+            width: 100%;
+        }
+
+        .toggle-shop-btn {
+            margin-top: 8px;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+            background-color: #ee5253;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b33939;
+            width: 100%;
+        }
+
+        .toggle-shop-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #b33939;
         }
     </style>
 </head>
 <body>
 
-    <!-- Intro -->
+    <!-- 1. INTRO (5 Sekunden) -->
     <div id="intro-screen">
         <div class="logo-container" id="intro-logo"></div>
         <h1 class="app-title">Mein Imbiss</h1>
     </div>
 
-    <!-- Hauptmenü -->
-    <div id="game-screen">
+    <!-- 2. HAUPTMENÜ -->
+    <div id="menu-screen">
         <h2 style="margin-bottom: 30px; font-size: 2.2rem;">Willkommen in deinem Imbiss!</h2>
-        <button id="start-btn" onclick="startGame()">Spiel starten</button>
+        <button class="btn-primary" onclick="goToStreet()">Spiel starten</button>
         <button id="install-btn" onclick="installApp()">App auf Gerät installieren</button>
-        <div class="local-badge">Local-First & Offline-bereit</div>
+    </div>
+
+    <!-- 3. AUSSENANSICHT: DU STEHST VOR DEINEM LADEN -->
+    <div id="street-screen">
+        <div class="top-hud">
+            <span>Tag <span id="hud-day">1</span></span>
+            <span>Kasse: <span id="hud-money">0,00</span> €</span>
+        </div>
+
+        <div class="buildings-row">
+            <!-- Linkes Nachbarhaus: KONSUM -->
+            <div class="neighbor-shop konsum">
+                <div class="neighbor-sign">KONSUM</div>
+                <div class="neighbor-window"></div>
+                <div class="door-area">
+                    <div class="neighbor-door"></div>
+                </div>
+            </div>
+
+            <!-- DEIN LADEN IN DER MITTE: PIZZA & DÖNER -->
+            <div class="my-imbiss">
+                <div class="imbiss-roof-sign">
+                    Mein Imbiss
+                    <span class="imbiss-sub">PIZZA &amp; DÖNER</span>
+                </div>
+                <div class="awning"></div>
+                <div class="service-window">
+                    <!-- Digitales LED-Schild -->
+                    <div id="led-sign" class="led-board led-closed" onclick="toggleShopStatus()">
+                        <div id="led-sign-text" class="led-text">GESCHLOSSEN</div>
+                    </div>
+                </div>
+                <div class="counter-ledge"></div>
+            </div>
+
+            <!-- Rechtes Nachbarhaus: FRISEUR -->
+            <div class="neighbor-shop friseur">
+                <div class="neighbor-sign">FRISEUR</div>
+                <div class="neighbor-window"></div>
+                <div class="door-area">
+                    <div class="neighbor-door"></div>
+                    <div class="barber-pole"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bürgersteig vor dem Laden -->
+        <div class="sidewalk">
+            <div class="action-box">
+                <p id="status-hint" style="font-weight: bold; color: #222f3e; font-size: 0.95rem;">
+                    Dein Laden ist noch geschlossen. Tippe auf das Schild!
+                </p>
+                <button id="toggle-btn" class="toggle-shop-btn" onclick="toggleShopStatus()">
+                    Schild auf „OFFEN“ schalten
+                </button>
+            </div>
+        </div>
     </div>
 
     <script>
-        // Logo im Intro zeichnen
+        // --- INTRO LOGO ---
         function createIntroLogo() {
             const c = document.createElement('canvas');
             c.width = 512;
@@ -198,7 +597,66 @@
         }
         createIntroLogo();
 
-        // Installieren-Button für Android & PC
+        // --- LOKALER SPIELSTAND (LOCAL FIRST) ---
+        let saveData = JSON.parse(localStorage.getItem('meinImbissSave')) || {
+            geld: 0,
+            tag: 1,
+            istOffen: false
+        };
+
+        function speichereLokal() {
+            localStorage.setItem('meinImbissSave', JSON.stringify(saveData));
+        }
+
+        // --- INTRO TIMER (5 Sekunden) ---
+        setTimeout(() => {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('menu-screen').style.display = 'flex';
+        }, 5000);
+
+        // --- WECHSEL ZUR STRASSENANSICHT ---
+        function goToStreet() {
+            document.getElementById('menu-screen').style.display = 'none';
+            document.getElementById('street-screen').style.display = 'flex';
+            updateStreetUI();
+        }
+
+        // --- DIGITALES SCHILD UMSCHALTEN ---
+        function toggleShopStatus() {
+            saveData.istOffen = !saveData.istOffen;
+            speichereLokal();
+            updateStreetUI();
+        }
+
+        function updateStreetUI() {
+            document.getElementById('hud-day').textContent = saveData.tag;
+            document.getElementById('hud-money').textContent = saveData.geld.toFixed(2).replace('.', ',');
+
+            const sign = document.getElementById('led-sign');
+            const signText = document.getElementById('led-sign-text');
+            const hint = document.getElementById('status-hint');
+            const btn = document.getElementById('toggle-btn');
+
+            if (saveData.istOffen) {
+                sign.classList.remove('led-closed');
+                sign.classList.add('led-open');
+                signText.textContent = 'OFFEN';
+                hint.textContent = 'Dein Pizza- & Döner-Imbiss hat geöffnet!';
+                btn.textContent = 'Laden schließen';
+                btn.style.backgroundColor = '#576574';
+                btn.style.boxShadow = '0 4px 0 #222f3e';
+            } else {
+                sign.classList.remove('led-open');
+                sign.classList.add('led-closed');
+                signText.textContent = 'GESCHLOSSEN';
+                hint.textContent = 'Dein Laden ist noch geschlossen. Tippe auf das Schild!';
+                btn.textContent = 'Schild auf „OFFEN“ schalten';
+                btn.style.backgroundColor = '#ee5253';
+                btn.style.boxShadow = '0 4px 0 #b33939';
+            }
+        }
+
+        // --- PWA INSTALLATION & OFFLINE WORKER ---
         let deferredPrompt;
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
@@ -215,24 +673,6 @@
             }
         }
 
-        // Lokaler Speicherstand
-        let saveData = JSON.parse(localStorage.getItem('meinImbissSave')) || { geld: 0, tag: 1 };
-        function speichereLokal() {
-            localStorage.setItem('meinImbissSave', JSON.stringify(saveData));
-        }
-
-        // Intro nach 5 Sekunden beenden
-        setTimeout(() => {
-            document.getElementById('intro-screen').style.display = 'none';
-            document.getElementById('game-screen').style.display = 'flex';
-        }, 5000);
-
-        function startGame() {
-            speichereLokal();
-            alert("Lokaler Spielstand geladen! Tag: " + saveData.tag + " | Kasse: " + saveData.geld + " €");
-        }
-
-        // Offline Service Worker registrieren
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
