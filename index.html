@@ -706,6 +706,7 @@
             saveData.vermieterGesehen = true;
             speichereLokal();
             document.getElementById('landlord-layer').style.display = 'none';
+            scheduleNextCustomer();
         }
 
         function goOutsideWithFade() {
@@ -716,6 +717,7 @@
             setTimeout(() => {
                 istOffen = false;
                 saveData.tag += 1; // Nächster Tag beginnt
+                
                 speichereLokal();
                 document.getElementById('interior-screen').style.display = 'none';
                 document.getElementById('street-screen').style.display = 'flex';
