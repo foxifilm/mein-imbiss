@@ -741,6 +741,12 @@
         function buyLicense(id, preis) {
             if (saveData.geld < preis) { alert('Nicht genug Geld angespart für diese Käuferlizenz!'); return; }
             saveData.geld -= preis;
+            dayStats.ausgaben += preis;
+saveData.neueLizenzGekauft = true;
+const allItems = [...Object.values(KATALOG).flatMap(c => c.items), ...SOSSEN, ...KRAEUTER_BELAEGE];
+const foundObj = allItems.find(x => x.id === id);
+saveData.letzteLizenzName = foundObj ? foundObj.name : 'Neue Spezialität';
+
             if (!saveData.lizenzen.includes(id)) saveData.lizenzen.push(id);
             speichereLokal(); renderCatalog(); updateAllUI();
         }
