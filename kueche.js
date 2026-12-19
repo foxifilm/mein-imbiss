@@ -1,4 +1,4 @@
-// === TAGESUHR, KUNDEN, ZEITUNGSFRITZE, CARTOON-KÜCHE & FEIERABEND ===
+// === TAGESUHR, KUNDEN, ZEITUNGSFRITZE, ECHTES KÜCHENBILD & FEIERABEND ===
 
 let currentCustomer = null;
 let customerTimer = null;
@@ -21,274 +21,214 @@ let kitchenState = {
     oven: { active: false, fromSlot: 0, pizzaData: null, stage: 'off', timer: null }
 };
 
-// Cartoon-CSS automatisch in die Seite einfügen
-(function injectCartoonKitchenStyles() {
+// CSS für dein echtes Küchenbild (Gemini_Generated_Image.png)
+(function injectRealKitchenStyles() {
     const style = document.createElement('style');
     style.textContent = `
         #kitchen-screen {
-            background: linear-gradient(180deg, #f5f6fa 0%, #dcdde1 56%, #7f8c8d 56%) !important;
+            background-color: #dcdde1 !important;
+            background-image: url('./Gemini_Generated_Image.png') !important;
+            background-size: 100% 100% !important;
+            background-position: center center !important;
+            background-repeat: no-repeat !important;
         }
-        .cartoon-kitchen-stage {
+        .rk-stage {
             width: 100%;
             height: calc(100% - 34px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
             position: relative;
         }
-        /* Obere Reihe: Steinofen links, Zutaten-Schalen Mitte, Fritteuse & Drehspieß rechts */
-        .ck-top {
-            width: 100%;
-            height: 56%;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            padding: 6px 10px 0 10px;
-            gap: 8px;
+        /* Unsichtbare / dezente Klick-Hotspots exakt auf deinem Bild */
+        .rk-hotspot {
+            position: absolute;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
         }
-        /* Gemauerter Stein-Pizzaofen (Cartoon) */
-        .ck-oven {
-            width: 215px;
-            height: 98%;
-            background: linear-gradient(180deg, #e5b887 0%, #c89666 100%);
-            border: 4px solid #2c1e16;
-            border-bottom: none;
-            border-radius: 95px 95px 6px 6px;
+        .rk-hotspot:active { transform: scale(0.96); }
+
+        /* 1. Steinofen links (inkl. 3 Signallampen oben am Ofen) */
+        .rk-oven-zone {
+            left: 1%;
+            top: 8%;
+            width: 22%;
+            height: 76%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            padding: 8px 10px 0 10px;
-            cursor: pointer;
-            box-shadow: inset -10px 0 18px rgba(0,0,0,0.25), 0 4px 10px rgba(0,0,0,0.3);
-            position: relative;
+            padding: 8px 0 18px 0;
         }
-        .ck-oven-chimney {
-            position: absolute;
-            top: -12px;
-            width: 54px;
-            height: 16px;
-            background: repeating-linear-gradient(90deg, #c0392b, #c0392b 16px, #a93226 16px, #a93226 32px);
-            border: 3px solid #2c1e16;
-            border-radius: 4px;
-        }
-        .ck-oven-lights {
+        .rk-oven-lights {
             display: flex;
             gap: 8px;
-            background: #2c1e16;
+            background: rgba(20, 15, 12, 0.85);
+            padding: 5px 12px;
+            border-radius: 16px;
+            border: 2px solid #feca57;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+        .rk-oven-status {
+            background: rgba(20, 15, 12, 0.85);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* 2. Teigbälle & Fladenbrote links unten auf der Arbeitsplatte */
+        .rk-dough-crates {
+            left: 2%;
+            bottom: 3%;
+            width: 19%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 15;
+        }
+        .rk-mini-crate {
+            padding: 7px 10px;
+            border: 3px solid #2c1e16;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 0.78rem;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #2c1e16;
+        }
+
+        /* 3. Soßen & freigeschaltete Zutaten-Schalen oben Mitte */
+        .rk-top-trays {
+            left: 24%;
+            top: 46%;
+            width: 37%;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 15;
+        }
+        .rk-sauces-line {
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+        }
+        .rk-sauce-pill {
             padding: 4px 10px;
             border-radius: 14px;
-            margin-top: 6px;
-            z-index: 3;
-        }
-        .ck-oven-arch {
-            width: 84%;
-            height: 58%;
-            background: radial-gradient(circle at 50% 80%, #ff9f43 0%, #ee5253 45%, #2c1e16 85%);
-            border: 7px solid #b33939;
-            border-bottom: none;
-            border-radius: 75px 75px 0 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            padding-bottom: 6px;
-            box-shadow: inset 0 8px 18px #000;
-            position: relative;
-            overflow: hidden;
-        }
-        .ck-oven-fire {
-            position: absolute;
-            bottom: 4px;
-            width: 75%;
-            height: 28px;
-            background: radial-gradient(circle, #fff200 10%, #ff9f43 50%, transparent 75%);
-            border-radius: 50%;
-            animation: flickerFire 0.8s infinite alternate;
-        }
-        @keyframes flickerFire { from { transform: scale(0.95); opacity: 0.85; } to { transform: scale(1.06); opacity: 1; } }
-        .ck-oven-label {
-            background: rgba(0,0,0,0.75);
-            color: #fff;
-            font-size: 0.7rem;
-            font-weight: bold;
-            padding: 2px 8px;
-            border-radius: 8px;
-            z-index: 3;
-        }
-
-        /* Mitte oben: Soßen-Flaschen & Edelstahl-Zutatenschalen */
-        .ck-center-supplies {
-            flex: 1;
-            height: 92%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            gap: 6px;
-        }
-        .ck-bottles-bar {
-            display: flex;
-            gap: 8px;
-            align-items: flex-end;
-        }
-        .ck-bottle {
-            padding: 6px 12px;
-            border: 3px solid #2c1e16;
-            border-radius: 10px 10px 6px 6px;
+            border: 2px solid #2c1e16;
+            font-size: 0.72rem;
             font-weight: 900;
-            font-size: 0.75rem;
             color: #fff;
             cursor: pointer;
-            box-shadow: 0 3px 0 #2c1e16;
+            box-shadow: 0 2px 0 #2c1e16;
         }
-        .ck-trays-rack {
-            background: linear-gradient(180deg, #bdc3c7 0%, #95a5a6 100%);
-            border: 4px solid #2c3e50;
-            border-radius: 8px;
-            padding: 6px;
+        .rk-trays-line {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            min-height: 54px;
-            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.88);
+            padding: 4px 6px;
+            border-radius: 8px;
+            border: 2px solid #2c3e50;
         }
-        .ck-tray {
-            background: #ecf0f1;
-            border: 3px solid #34495e;
+        .rk-tray-chip {
+            background: #feca57;
+            border: 2px solid #2c1e16;
             border-radius: 6px;
-            padding: 4px 8px;
-            font-size: 0.72rem;
+            padding: 3px 7px;
+            font-size: 0.7rem;
             font-weight: bold;
-            color: #2c3e50;
-            cursor: pointer;
-            box-shadow: inset 0 -3px 0 #bdc3c7;
-        }
-        .ck-tray:active { transform: scale(0.95); }
-
-        /* Rechts oben: Doppel-Fritteuse & Glühender Drehspieß-Grill */
-        .ck-right-machines {
-            display: flex;
-            align-items: flex-end;
-            gap: 8px;
-            height: 96%;
-        }
-        .ck-fryer {
-            width: 118px;
-            height: 76%;
-            background: linear-gradient(180deg, #dcdde1 0%, #95a5a6 100%);
-            border: 4px solid #2c3e50;
-            border-bottom: none;
-            border-radius: 8px 8px 0 0;
-            padding: 5px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .ck-fryer-oil {
-            width: 92%;
-            height: 58%;
-            background: repeating-linear-gradient(90deg, #f1c40f, #f1c40f 6px, #e67e22 6px, #e67e22 10px);
-            border: 3px solid #2c3e50;
-            border-radius: 4px;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            font-size: 0.65rem;
-            font-weight: 900;
             color: #2c1e16;
-            padding-bottom: 2px;
+            cursor: pointer;
         }
-        .ck-spit-station {
-            width: 155px;
-            height: 98%;
-            background: linear-gradient(180deg, #b2bec3 0%, #636e72 100%);
-            border: 4px solid #2c3e50;
-            border-bottom: none;
-            border-radius: 10px 10px 0 0;
-            padding: 6px;
+
+        /* 4. Die zwei weißen Schneidebretter in der Mitte auf deinem Bild */
+        .rk-boards-overlay {
+            left: 24%;
+            bottom: 8%;
+            width: 37%;
+            height: 24%;
             display: flex;
             justify-content: space-around;
             align-items: center;
-            position: relative;
+            gap: 12px;
+            z-index: 12;
         }
-        .ck-heater-glow {
-            position: absolute;
-            right: 8px;
-            top: 14%;
-            width: 22px;
-            height: 68%;
-            background: repeating-linear-gradient(0deg, #ff7675, #d63031 12px, #2d3436 12px, #2d3436 16px);
-            border: 2px solid #2d3436;
-            border-radius: 4px;
-            box-shadow: -6px 0 14px rgba(255, 118, 117, 0.8);
-        }
-        .ck-spit-col {
+        .rk-board-slot {
+            width: 46%;
+            height: 100%;
+            border-radius: 10px;
+            border: 3px dashed transparent;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
+            position: relative;
             cursor: pointer;
-            z-index: 2;
         }
-        .ck-spit-cone {
-            width: 34px;
-            height: 78px;
-            border: 3px solid #2c1e16;
-            border-radius: 12px 12px 16px 16px;
-            animation: spinSpit 2s linear infinite;
+        .rk-board-slot.selected {
+            border-color: #e67e22;
+            background: rgba(255, 234, 167, 0.25);
         }
 
-        /* Untere Edelstahl-Arbeitsplatte mit 2 weißen Schneidebrettern */
-        .ck-counter {
-            width: 100%;
-            height: 44%;
-            background: linear-gradient(180deg, #ecf0f1 0%, #bdc3c7 25%, #95a5a6 100%);
-            border-top: 5px solid #2c3e50;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 6px 12px;
-            gap: 10px;
+        /* 5. Fritteuse & Drehspieß-Grill rechts auf deinem Bild */
+        .rk-fryer-zone {
+            left: 62%;
+            top: 48%;
+            width: 16%;
+            height: 36%;
         }
-        .ck-left-boxes {
+        .rk-spit-zone {
+            right: 2%;
+            top: 12%;
+            width: 19%;
+            height: 74%;
             display: flex;
             flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10px;
+        }
+        .rk-spit-buttons {
+            display: flex;
             gap: 6px;
-            width: 18%;
-        }
-        .ck-boards-area {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 18px;
-            height: 94%;
-        }
-        .ck-cutting-board {
-            width: 175px;
-            height: 138px;
-            background: #ffffff;
-            border: 4px solid #7f8c8d;
+            background: rgba(20, 15, 12, 0.82);
+            padding: 5px 8px;
             border-radius: 12px;
-            box-shadow: 0 5px 0 #7f8c8d, inset 0 0 8px rgba(0,0,0,0.08);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
+            border: 2px solid #feca57;
+        }
+        .rk-spit-btn {
+            padding: 4px 8px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.7rem;
             cursor: pointer;
+            color: #fff;
         }
-        .ck-cutting-board.selected {
-            border-color: #e67e22;
-            box-shadow: 0 5px 0 #d35400, 0 0 12px rgba(230, 126, 34, 0.5);
-        }
-        .ck-actions {
-            width: 20%;
+
+        /* 6. Aktions-Buttons unten rechts ("In den Ofen?" & "Servieren") */
+        .rk-bottom-actions {
+            right: 2%;
+            bottom: 3%;
+            width: 35%;
             display: flex;
-            flex-direction: column;
+            justify-content: flex-end;
             gap: 8px;
-            align-items: center;
+            z-index: 20;
         }
+        .rk-action-btn {
+            padding: 9px 16px;
+            border: 3px solid #2c1e16;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 0.82rem;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #2c1e16;
+        }
+        .rk-action-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #2c1e16; }
     `;
     document.head.appendChild(style);
 })();
@@ -321,7 +261,7 @@ function startDayClock() {
             clearInterval(clockTimer);
             triggerFeierabend();
         }
-    }, 3000); // Doppelt so langsam (3 Sekunden pro 10 Spielminuten)
+    }, 3000);
 }
 
 // --- 2. KUNDEN & ZEITUNGSFRITZE ---
@@ -517,7 +457,7 @@ function startNextDayFromSummary() {
     }, 900);
 }
 
-// --- 4. CARTOON-KÜCHE LOGIK & RENDERING ---
+// --- 4. KÜCHEN-LOGIK AUF DEINEM ECHTEN BILD ---
 function resetKitchenSlots() {
     if (kitchenState.oven.timer) clearTimeout(kitchenState.oven.timer);
     kitchenState.selectedSlot = 0;
@@ -537,14 +477,14 @@ function clickWorkSlot(idx) {
 
 function takeDoughBall() {
     const slot = kitchenState.slots[kitchenState.selectedSlot];
-    if (slot.type !== null) { alert('Dieses Schneidebrett ist schon belegt!'); return; }
+    if (slot.type !== null) { alert('Dieses Brett ist schon belegt!'); return; }
     slot.type = 'pizza'; slot.rolled = false; slot.sauce = null; slot.cheese = false; slot.toppings = []; slot.baked = null;
     renderKitchenUI();
 }
 
 function takeFlatbread() {
     const slot = kitchenState.slots[kitchenState.selectedSlot];
-    if (slot.type !== null) { alert('Dieses Schneidebrett ist schon belegt!'); return; }
+    if (slot.type !== null) { alert('Dieses Brett ist schon belegt!'); return; }
     slot.type = 'doener'; slot.rolled = true; slot.sauce = null; slot.toppings = [];
     renderKitchenUI();
 }
@@ -635,7 +575,7 @@ function serveOrderToCustomer() {
     const slot = kitchenState.slots[kitchenState.selectedSlot];
     const order = currentCustomer.order;
 
-    if (!slot.type) { alert('Auf dem ausgewählten Schneidebrett liegt nichts!'); return; }
+    if (!slot.type) { alert('Auf dem ausgewählten Brett liegt nichts!'); return; }
 
     let earned = order.price;
     let feedback = 'Super lecker, vielen Dank!';
@@ -693,18 +633,18 @@ function serveOrderToCustomer() {
     }, 800);
 }
 
-// Zeichnet die komplette Cartoon-Küche in den Container
+// Zeichnet nur die interaktiven Elemente über dein Bild Gemini_Generated_Image.png
 function renderKitchenUI() {
     if (!currentCustomer) return;
     const screen = document.getElementById('kitchen-screen');
 
-    const ovenText = !kitchenState.oven.active ? 'Ofen frei' :
+    const ovenText = !kitchenState.oven.active ? 'Ofen bereit' :
         kitchenState.oven.stage === 'heating' ? 'Backt...' :
         kitchenState.oven.stage === 'green' ? 'GRÜN: Fertig!' :
         kitchenState.oven.stage === 'yellow' ? 'GELB: Gut durch!' : 'ROT: Verbrannt!';
 
     const traysHtml = KRAEUTER_BELAEGE.filter(item => saveData.lizenzen.includes(item.id))
-        .map(item => `<div class="ck-tray" onclick="addIngredientBox('${item.id}')">🥩 ${item.name}</div>`).join('');
+        .map(item => `<div class="rk-tray-chip" onclick="addIngredientBox('${item.id}')">${item.name}</div>`).join('');
 
     const activeSlot = kitchenState.slots[kitchenState.selectedSlot];
     const showOvenBtn = (activeSlot.type === 'pizza' && activeSlot.rolled && activeSlot.sauce && !activeSlot.baked && !kitchenState.oven.active);
@@ -716,66 +656,49 @@ function renderKitchenUI() {
             <span>Kasse: <span id="k-money">${saveData.geld.toFixed(2).replace('.', ',')} €</span></span>
         </div>
 
-        <div class="cartoon-kitchen-stage">
-            <div class="ck-top">
-                <!-- Links: Gemauerter Stein-Pizzaofen mit Feuer & 3 Signallampen -->
-                <div class="ck-oven" onclick="takePizzaFromOven()">
-                    <div class="ck-oven-chimney"></div>
-                    <div class="ck-oven-lights">
-                        <div class="o-light green ${kitchenState.oven.stage === 'green' ? 'on' : ''}"></div>
-                        <div class="o-light yellow ${kitchenState.oven.stage === 'yellow' ? 'on' : ''}"></div>
-                        <div class="o-light red ${kitchenState.oven.stage === 'red' ? 'on' : ''}"></div>
-                    </div>
-                    <div class="ck-oven-arch">
-                        <div class="ck-oven-fire"></div>
-                        <div class="ck-oven-label">${ovenText}</div>
-                    </div>
+        <div class="rk-stage">
+            <!-- 1. Steinofen links (mit 3 Lichtern & Klick zum Rausholen) -->
+            <div class="rk-hotspot rk-oven-zone" onclick="takePizzaFromOven()">
+                <div class="rk-oven-lights">
+                    <div class="o-light green ${kitchenState.oven.stage === 'green' ? 'on' : ''}"></div>
+                    <div class="o-light yellow ${kitchenState.oven.stage === 'yellow' ? 'on' : ''}"></div>
+                    <div class="o-light red ${kitchenState.oven.stage === 'red' ? 'on' : ''}"></div>
                 </div>
+                <div class="rk-oven-status">${ovenText}</div>
+            </div>
 
-                <!-- Mitte: Soßenflaschen & freigeschaltete Zutaten-Schalen -->
-                <div class="ck-center-supplies">
-                    <div class="ck-bottles-bar">
-                        <div class="ck-bottle sauce-pizza" onclick="addPizzaSauce()">🍅 Pizzasoße</div>
-                        <div class="ck-bottle sauce-herb" onclick="addHerbSauce()">🌿 Kräutersoße</div>
-                    </div>
-                    <div class="ck-trays-rack">${traysHtml}</div>
+            <!-- 2. Teigbälle & Fladenbrote links unten -->
+            <div class="rk-dough-crates">
+                <div class="rk-mini-crate" style="background:#feca57;color:#2c1e16;" onclick="takeFlatbread()">Fladenbrote</div>
+                <div class="rk-mini-crate" style="background:#54a0ff;color:#fff;" onclick="takeDoughBall()">Teigbälle</div>
+            </div>
+
+            <!-- 3. Soßen & freigeschaltete Zutaten-Schalen in der Mitte -->
+            <div class="rk-top-trays">
+                <div class="rk-sauces-line">
+                    <div class="rk-sauce-pill" style="background:#c0392b;" onclick="addPizzaSauce()">Pizzasoße</div>
+                    <div class="rk-sauce-pill" style="background:#27ae60;" onclick="addHerbSauce()">Kräutersoße</div>
                 </div>
+                <div class="rk-trays-line">${traysHtml}</div>
+            </div>
 
-                <!-- Rechts: Doppel-Fritteuse & Glühender Drehspieß-Grill -->
-                <div class="ck-right-machines">
-                    <div class="ck-fryer">
-                        <strong style="font-size:0.65rem;color:#2c3e50;">FRITTEUSE</strong>
-                        <div class="ck-fryer-oil">🍟 Pommes</div>
-                    </div>
-                    <div class="ck-spit-station">
-                        <div class="ck-heater-glow"></div>
-                        <div class="ck-spit-col" onclick="addSpitMeat('haehnchen')">
-                            <div class="ck-spit-cone spit-chicken"></div>
-                            <span style="font-size:0.68rem;font-weight:bold;color:#fff;margin-top:2px;">Hähnchen</span>
-                        </div>
-                        <div class="ck-spit-col" onclick="addSpitMeat('doener')">
-                            <div class="ck-spit-cone spit-beef"></div>
-                            <span style="font-size:0.68rem;font-weight:bold;color:#fff;margin-top:2px;">Döner</span>
-                        </div>
-                    </div>
+            <!-- 4. Die zwei weißen Schneidebretter auf deinem Bild -->
+            <div class="rk-boards-overlay">
+                ${[0, 1].map(idx => renderBoardHtml(idx)).join('')}
+            </div>
+
+            <!-- 5. Drehspieß-Grill rechts auf deinem Bild -->
+            <div class="rk-spit-zone">
+                <div class="rk-spit-buttons">
+                    <button class="rk-spit-btn" style="background:#e67e22;" onclick="addSpitMeat('haehnchen')">+ Hähnchen</button>
+                    <button class="rk-spit-btn" style="background:#8d5524;" onclick="addSpitMeat('doener')">+ Döner</button>
                 </div>
             </div>
 
-            <!-- Untere Edelstahl-Arbeitsplatte -->
-            <div class="ck-counter">
-                <div class="ck-left-boxes">
-                    <div class="crate-box" style="background:#feca57;" onclick="takeFlatbread()">🥙 Fladenbrote</div>
-                    <div class="crate-box" style="background:#54a0ff;color:#fff;" onclick="takeDoughBall()">⚪ Teigbälle</div>
-                </div>
-
-                <div class="ck-boards-area">
-                    ${[0, 1].map(idx => renderBoardHtml(idx)).join('')}
-                </div>
-
-                <div class="ck-actions">
-                    ${showOvenBtn ? `<button class="to-oven-btn" style="display:block;" onclick="sendPizzaToOven()">🔥 In den Ofen?</button>` : ''}
-                    <button class="serve-btn" onclick="serveOrderToCustomer()">✅ Servieren</button>
-                </div>
+            <!-- 6. Buttons unten rechts -->
+            <div class="rk-bottom-actions">
+                ${showOvenBtn ? `<button class="rk-action-btn" style="background:#e67e22;" onclick="sendPizzaToOven()">In den Ofen?</button>` : ''}
+                <button class="rk-action-btn" style="background:#27ae60;" onclick="serveOrderToCustomer()">Servieren</button>
             </div>
         </div>
     `;
@@ -784,11 +707,11 @@ function renderKitchenUI() {
 function renderBoardHtml(idx) {
     const slot = kitchenState.slots[idx];
     const selClass = kitchenState.selectedSlot === idx ? 'selected' : '';
-    let inner = `<span class="slot-hint">Brett ${idx + 1}<br>(Leer)</span>`;
+    let inner = '';
 
     if (slot.type === 'pizza') {
         if (!slot.rolled) {
-            inner = `<div class="dough-ball"></div><span class="slot-label">Antippen zum Ausrollen</span>`;
+            inner = `<div class="dough-ball"></div><span class="slot-label" style="background:rgba(255,255,255,0.85);padding:1px 5px;border-radius:4px;">Antippen zum Ausrollen</span>`;
         } else {
             let steamHtml = slot.baked ? `<div class="steam-lines">♨️ ♨️ ♨️</div>` : '';
             let brownSpots = '';
@@ -796,13 +719,13 @@ function renderBoardHtml(idx) {
             else if (slot.baked === 'yellow') brownSpots = `<div class="brown-spot s1"></div><div class="brown-spot s2"></div><div class="brown-spot s3"></div><div class="brown-spot s4"></div>`;
             else if (slot.baked === 'red') brownSpots = `<div class="burnt-overlay">VERBRANNT</div>`;
             const toppingsHtml = slot.toppings.map(() => `<div class="salami-slice"></div>`).join('');
-            inner = `${steamHtml}<div class="pizza-base ${slot.sauce ? 'with-sauce' : ''}">${toppingsHtml}${brownSpots}</div><button class="slot-trash" onclick="event.stopPropagation(); clearWorkSlot(${idx})">✕</button>`;
+            inner = `${steamHtml}<div class="pizza-base ${slot.sauce ? 'with-sauce' : ''}" style="width:94px;height:94px;">${toppingsHtml}${brownSpots}</div><button class="slot-trash" onclick="event.stopPropagation(); clearWorkSlot(${idx})">✕</button>`;
         }
     } else if (slot.type === 'doener') {
         const hasMeat = slot.toppings.length > 0;
         const hasSauce = slot.sauce === 'kraeuter';
-        inner = `<div class="doener-bread">${hasMeat ? '<div class="doener-meat"></div>' : ''}${hasSauce ? '<div class="doener-sauce"></div>' : ''}</div><span class="slot-label">Döner (${hasMeat ? 'Fleisch ✓' : 'kein Fleisch'}, ${hasSauce ? 'Soße ✓' : 'keine Soße'})</span><button class="slot-trash" onclick="event.stopPropagation(); clearWorkSlot(${idx})">✕</button>`;
+        inner = `<div class="doener-bread" style="width:82px;height:58px;">${hasMeat ? '<div class="doener-meat"></div>' : ''}${hasSauce ? '<div class="doener-sauce"></div>' : ''}</div><span class="slot-label" style="background:rgba(255,255,255,0.85);padding:1px 5px;border-radius:4px;">${hasMeat ? 'Fleisch ✓' : 'kein Fleisch'} | ${hasSauce ? 'Soße ✓' : 'keine Soße'}</span><button class="slot-trash" onclick="event.stopPropagation(); clearWorkSlot(${idx})">✕</button>`;
     }
 
-    return `<div id="work-slot-${idx}" class="ck-cutting-board ${selClass}" onclick="clickWorkSlot(${idx})">${inner}</div>`;
+    return `<div id="work-slot-${idx}" class="rk-board-slot ${selClass}" onclick="clickWorkSlot(${idx})">${inner}</div>`;
 }
