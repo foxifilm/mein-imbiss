@@ -390,6 +390,25 @@
                     <div class="book-label"><span>Bestellungen</span></div>
                 </div>
             </div>
+                        <!-- KUNDE VOR DEM LADENTISCH -->
+            <div id="customer-layer">
+                <div class="customer-box">
+                    <svg width="110" height="165" viewBox="0 0 160 220">
+                        <path id="cust-coat" d="M 25 220 L 32 135 Q 80 120 128 135 L 135 220 Z" fill="#2980b9" stroke="#1a252f" stroke-width="4"/>
+                        <rect x="68" y="108" width="24" height="26" rx="6" fill="#f1c27d" stroke="#1a252f" stroke-width="3"/>
+                        <ellipse cx="80" cy="76" rx="34" ry="40" fill="#f1c27d" stroke="#1a252f" stroke-width="4"/>
+                        <path d="M 46 65 Q 50 28 80 28 Q 110 28 114 65 Z" fill="#2c221e"/>
+                        <circle cx="67" cy="74" r="3" fill="#1a252f"/><circle cx="93" cy="74" r="3" fill="#1a252f"/>
+                        <path d="M 70 96 Q 80 104 90 96" stroke="#1a252f" stroke-width="3" fill="none"/>
+                    </svg>
+                    <div class="customer-dialog">
+                        <strong id="cust-name" style="color:#d35400;font-size:0.9rem;">Kunde bestellt:</strong>
+                        <p id="cust-text" style="font-size:0.85rem;margin-top:4px;"></p>
+                        <button class="accept-order-btn" onclick="acceptCustomerOrder()">Bestellung annehmen</button>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
         <!-- 5. BUCH BESTELLUNGEN -->
