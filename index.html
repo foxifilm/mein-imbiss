@@ -694,6 +694,9 @@
                     document.getElementById('interior-screen').style.display = 'flex';
                     updateAllUI();
                     document.getElementById('landlord-layer').style.display = (!saveData.vermieterGesehen && saveData.tag === 1) ? 'flex' : 'none';
+                                            startDayClock();
+                        if (saveData.vermieterGesehen || saveData.tag > 1) { scheduleNextCustomer(); }
+
                     setTimeout(() => { curtain.classList.remove('active'); isTransitioning = false; }, 150);
                 }, 1200);
             }, 1200);
