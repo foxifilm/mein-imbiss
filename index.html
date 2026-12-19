@@ -286,7 +286,7 @@
 <body>
     <div id="app-wrapper">
         <div id="fade-curtain"></div>
-
+<div id="lights-out-overlay">22:00 Uhr – Feierabend! Licht geht aus...</div>
         <!-- 1. INTRO -->
         <div id="intro-screen">
             <div class="logo-container" id="intro-logo"></div>
@@ -416,6 +416,73 @@
         </div>
 
         <!-- 5. BUCH BESTELLUNGEN -->
+                <div id="kitchen-screen">
+            <div class="top-hud">
+                <span id="k-order-badge">Bestellung: -</span>
+                <span>Küche • <span id="k-hud-clock" style="color:#feca57;">10:00 Uhr</span></span>
+                <span>Kasse: <span id="k-money">75,00 €</span></span>
+            </div>
+            <div class="kitchen-top-row">
+                <div class="left-shelves">
+                    <div class="sauces-row">
+                        <div class="sauce-pot sauce-pizza" onclick="addPizzaSauce()">Pizzasoße</div>
+                        <div class="sauce-pot sauce-herb" onclick="addHerbSauce()">Kräutersoße</div>
+                    </div>
+                    <div class="crate-box" onclick="takeFlatbread()">Fladenbrote</div>
+                </div>
+                <div class="spits-grill">
+                    <div class="spit-unit" onclick="addSpitMeat('haehnchen')"><div class="spit-meat spit-chicken"></div><span>Hähnchen</span></div>
+                    <div class="spit-unit" onclick="addSpitMeat('doener')"><div class="spit-meat spit-beef"></div><span>Döner</span></div>
+                </div>
+                <div class="pizza-oven" onclick="takePizzaFromOven()">
+                    <strong style="font-size:0.75rem;">PIZZAOFEN</strong>
+                    <div class="oven-lights"><div id="light-green" class="o-light green"></div><div id="light-yellow" class="o-light yellow"></div><div id="light-red" class="o-light red"></div></div>
+                    <div class="oven-door" id="oven-status-text">Ofen frei</div>
+                </div>
+                <div class="unlocked-crates" id="unlocked-ingredient-boxes"></div>
+            </div>
+            <div class="kitchen-counter-row">
+                <div class="dough-crate" onclick="takeDoughBall()">Teigbälle<br>(Pizza)</div>
+                <div class="work-squares">
+                    <div id="work-slot-0" class="work-square selected" onclick="clickWorkSlot(0)"></div>
+                    <div id="work-slot-1" class="work-square" onclick="clickWorkSlot(1)"></div>
+                </div>
+                <div class="right-fryer-area">
+                    <div class="fryer-box">Fritteuse</div>
+                    <button id="to-oven-btn" class="to-oven-btn" onclick="sendPizzaToOven()">In den Ofen?</button>
+                    <button class="serve-btn" onclick="serveOrderToCustomer()">Servieren</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary-screen">
+            <div class="top-hud" style="border-radius:10px;">
+                <span>Feierabend • Tag <span id="sum-day">1</span> beendet</span>
+                <span>Aktuelles Ranking: <strong id="sum-rank" style="color:#feca57;">#12</strong></span>
+                <span>Kasse: <span id="sum-money">75,00 €</span></span>
+            </div>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div>
+                        <h3 style="color:#feca57;margin-bottom:8px;">Tagesabrechnung</h3>
+                        <div class="sum-row"><span>Bediente Kunden:</span><strong id="sum-customers">0</strong></div>
+                        <div class="sum-row"><span>Heutige Einnahmen:</span><strong id="sum-income" style="color:#2ecc71;">0,00 €</strong></div>
+                        <div class="sum-row"><span>Heutige Ausgaben (Ware/Lizenzen):</span><strong id="sum-expenses" style="color:#e74c3c;">0,00 €</strong></div>
+                        <div class="sum-row" style="border:none;font-size:1.05rem;margin-top:6px;"><span>Tagesbilanz:</span><strong id="sum-profit">0,00 €</strong></div>
+                    </div>
+                    <p style="font-size:0.78rem;color:#dcdde1;">Tipp: Prüfe vor dem nächsten Tag im Buch „Bestellungen“ deine Waren-Abos!</p>
+                </div>
+                <div class="summary-card">
+                    <h3 style="color:#feca57;margin-bottom:8px;">Heutige Gästekommentare</h3>
+                    <div class="summary-comments" id="sum-comments-list"></div>
+                </div>
+            </div>
+            <div class="summary-footer">
+                <div class="orders-book" style="margin:0;transform:none;width:140px;height:54px;" onclick="openOrdersBook()"><div class="book-label"><span>Bestellungen</span></div></div>
+                <button class="btn-primary" style="padding:12px 28px;font-size:1.05rem;" onclick="startNextDayFromSummary()">Nächsten Tag starten</button>
+            </div>
+        </div>
+
         <div id="book-modal">
             <div class="open-book">
                 <div class="book-header">
