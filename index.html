@@ -646,6 +646,14 @@
             document.getElementById('street-screen').style.display = 'flex';
             updateAllUI();
         }
+        function berechneQualitaetsBonus() {
+            let bonus = 0;
+            Object.keys(KATALOG).forEach(k => {
+                const f = KATALOG[k].items.find(i => i.id === saveData.abos[k]);
+                if (f) bonus += f.bonus * 0.4;
+            });
+            return Math.round(bonus * 100) / 100;
+        }
 
         function berechneTagesAboKosten() {
             let summe = 4; // Pommes automatisch (4,00 € / Tag)
