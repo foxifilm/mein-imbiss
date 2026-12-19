@@ -49,7 +49,7 @@ function startDayClock() {
             clearInterval(clockTimer);
             triggerFeierabend();
         }
-    }, 1500);
+    }, 3000);
 }
 
 // --- 2. KUNDEN & ZEITUNGSFRITZE ---
